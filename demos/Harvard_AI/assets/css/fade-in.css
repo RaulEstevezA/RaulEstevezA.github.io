@@ -1,0 +1,48 @@
+/* Fade in of the site, copied from personal_web_style (css/fade-in.css and patterns/fade-in.md). Every page of
+   raulesteveza.github.io has it, so moving between the website, this collection and its demos fades out and in,
+   with the header kept still. The pages are written in Spanish and translated in the browser: while an English page
+   is translated its content stays hidden, so the Spanish text never flashes. The demos themselves are not animated:
+   they are the programs as they were interpreted. Progressive enhancement: without support, changes are instant. */
+
+/* ---------- 1. Page to page ----------
+   The rule has to be on both pages for the fade to happen. The header keeps the name every page of the site uses,
+   so it stays still between pages. */
+
+@view-transition { navigation: auto; }
+
+body > header { view-transition-name: site-header; }
+
+::view-transition-old(root) { animation: fade-out var(--fade-page-out) both; }
+::view-transition-new(root) { animation: fade-in var(--fade-page-in) both; }
+
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes fade-in { from { opacity: 0; } }
+
+/* ---------- 2. Translated content ----------
+   The script in <head> adds html.i18n-pending when the page is going to be translated; assets/js/motion.js removes
+   it once the page's own script has translated it. The delayed animation shows the content anyway if that never
+   happens. */
+
+main { transition: opacity var(--fade-reveal); }
+
+html.i18n-pending main {
+  opacity: 0;
+  animation: i18n-reveal 0s var(--fade-reveal-timeout) forwards;
+}
+
+@keyframes i18n-reveal { to { opacity: 1; } }
+
+/* ---------- 5. Reduced motion ----------
+   Mandatory: no fade, and every animation and transition is instant. */
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+
+  *, *::before, *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

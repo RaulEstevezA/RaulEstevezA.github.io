@@ -1,4 +1,20 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Demo interactiva de Q-learning aplicada al juego de Nim."><title>Nim · Q-learning</title><link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="../../assets/css/demo.css"><link rel="stylesheet" href="nim.css"></head><body>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><script>
+/*
+ * Hiding before the translation (personal_web_style patterns/fade-in.md).
+ * Runs before the page is painted, so the Spanish text of the HTML is not seen for an instant when the page is
+ * going to be shown in English: it marks <html> with i18n-pending, which hides <main> (assets/css/fade-in.css).
+ * assets/js/motion.js removes the class once the page is translated.
+ */
+try {
+  // Same order as the page's script: the stored language, else the browser's
+  var lang = localStorage.getItem('lang');
+  if (lang !== 'en' && lang !== 'es') lang = (navigator.language || '').slice(0, 2).toLowerCase() === 'es' ? 'es' : 'en';
+  // The HTML is in Spanish: it only has to be hidden when it is going to be translated
+  if (lang === 'en') document.documentElement.classList.add('i18n-pending');
+} catch (error) {
+  // Blocked localStorage: the page is shown without hiding, the safe behaviour
+}
+</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Demo interactiva de Q-learning aplicada al juego de Nim."><title>Nim · Q-learning</title><link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="../../assets/css/fade-in.css"><link rel="stylesheet" href="../../assets/css/demo.css"><link rel="stylesheet" href="nim.css"></head><body>
 <header class="site-header"><a class="site-header__brand" href="https://raulesteveza.github.io">Raúl Estévez</a><div class="language-switcher" role="group" aria-label="Idioma"><button class="language-switcher__button" type="button" data-lang="en" aria-pressed="false">EN</button><button class="language-switcher__button" type="button" data-lang="es" aria-pressed="true">ES</button></div></header>
 <main class="page-shell demo-page"><nav class="breadcrumb"><a href="../../">AI Demos</a><span>/</span><span>Nim</span></nav>
 <section class="window demo-window"><header class="demo-header"><div><p class="eyebrow" data-i18n="eyebrow">Aprendizaje · Q-learning</p><h1>Nim</h1><p data-i18n="subtitle">Entrena un agente mediante autoaprendizaje y juega contra la política que emerge de sus valores Q.</p></div></header>
@@ -15,6 +31,7 @@
 <p class="nim-rule" data-i18n="rule">Regla misère: quien retira la última ficha pierde.</p></section></div></section>
 <section class="project-note"><div><p class="eyebrow" data-i18n="originLabel">Origen</p><h2 data-i18n="originTitle">Proyecto de Harvard CS50 AI</h2><p data-i18n="originCopy">Adaptación del ejercicio Nim de la unidad Learning. La demo reproduce el entrenamiento de 10.000 partidas, la política epsilon-greedy y la actualización de valores Q del código original.</p></div><div class="project-note__actions"><a class="button button--primary" href="https://github.com/RaulEstevezA/harvard_ai/tree/main/4-learning/nim" data-i18n="viewCode">Ver código original</a><a class="button" href="../../" data-i18n="backHub">Volver a AI Demos</a></div></section>
 </main><script src="nim.js"></script>
+  <script src="../../assets/js/motion.js"></script>
   <!-- Cloudflare Web Analytics -->
   <script
     type="module"

@@ -28,4 +28,10 @@
   --radius-window: 14px;
   --radius-pill: 999px;
   --window-shadow: 0 24px 80px rgba(0, 0, 0, 0.36);
+
+  /* Fade in of the site (personal_web_style tokens/shadows.css and patterns/fade-in.md) */
+  --fade-page-out: 0.16s ease-in;
+  --fade-page-in: 0.28s ease-out;
+  --fade-reveal: 0.25s ease;
+  --fade-reveal-timeout: 1.5s;
 }

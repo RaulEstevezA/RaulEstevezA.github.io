@@ -1,12 +1,28 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
+  <meta charset="utf-8"><script>
+/*
+ * Hiding before the translation (personal_web_style patterns/fade-in.md).
+ * Runs before the page is painted, so the Spanish text of the HTML is not seen for an instant when the page is
+ * going to be shown in English: it marks <html> with i18n-pending, which hides <main> (assets/css/fade-in.css).
+ * assets/js/motion.js removes the class once the page is translated.
+ */
+try {
+  // Same order as the page's script: the stored language, else the browser's
+  var lang = localStorage.getItem('lang');
+  if (lang !== 'en' && lang !== 'es') lang = (navigator.language || '').slice(0, 2).toLowerCase() === 'es' ? 'es' : 'en';
+  // The HTML is in Spanish: it only has to be hidden when it is going to be translated
+  if (lang === 'en') document.documentElement.classList.add('i18n-pending');
+} catch (error) {
+  // Blocked localStorage: the page is shown without hiding, the safe behaviour
+}
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Demo interactiva de PageRank mediante muestreo e iteración.">
   <title>PageRank · Probability</title>
   <link rel="stylesheet" href="../../assets/css/tokens.css">
-  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="../../assets/css/fade-in.css">
   <link rel="stylesheet" href="../../assets/css/demo.css">
   <link rel="stylesheet" href="pagerank.css">
 </head>
@@ -79,6 +95,7 @@
     </section>
   </main>
   <script src="pagerank.js"></script>
+  <script src="../../assets/js/motion.js"></script>
   <!-- Cloudflare Web Analytics -->
   <script
     type="module"
