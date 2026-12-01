@@ -1,0 +1,306 @@
+/** Connects the dashboard controls, train layer and one poller per enabled data source. */
+import { createTrainLayer, initializeMap, moveView } from './map.js';
+import { CONNECTION_LABELS, MAP_CONFIG, SOURCES, STATUS, STATUS_SYMBOLS, UPDATE } from './config.js';
+import { startPolling } from './polling.js';
+import { findPostalCode, isPostalCode } from './postal.js';
+import { loadEnabledSources, renderSourceOptions } from './sources.js';
+
+import { english, localizeMapPage, translate } from './map-language.js';
+
+localizeMapPage();
+
+const byId = (id) => document.getElementById(id);
+const clock = new Intl.DateTimeFormat(english ? 'en-GB' : 'es-ES', {
+  day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit',
+  timeZone: 'Europe/Madrid', timeZoneName: 'short',
+});
+const formatTime = (time) => time ? clock.format(time) : translate('Sin información');
+const timestampMillis = (raw) => {
+  if (typeof raw !== 'number' && !(typeof raw === 'string' && /^\d+$/.test(raw))) return 0;
+  const millis = Number(raw) * 1000;
+  return millis > 0 && millis <= 8.64e15 ? millis : 0;
+};
+const formatTimestamp = (raw) => formatTime(timestampMillis(raw));
+const formatDuration = (millis) => {
+  const seconds = Math.round(millis / 1000);
+  const minutes = Math.floor(seconds / 60);
+  return minutes ? minutes + ' min ' + (seconds % 60) + ' s' : seconds + ' s';
+};
+const setText = (element, text) => {
+  if (element.textContent !== String(text)) element.textContent = text;
+};
+
+function startApplication() {
+  const map = initializeMap();
+  const trainLayer = createTrainLayer(map, formatTimestamp);
+  const query = byId('query');
+  const filter = byId('status-filter');
+  const results = byId('results');
+  const locate = byId('locate');
+  const counters = new Map();
+  // One entry per enabled source, in configuration order.
+  const sources = new Map();
+  let visible = [];
+  let optionsSignature = '';
+
+  Object.entries(STATUS).forEach(([status, label]) => {
+    filter.add(new Option(translate(label), status));
+    const term = document.createElement('dt');
+    const count = document.createElement('dd');
+    const symbol = document.createElement('span');
+    symbol.className = 'status-symbol ' + status;
+    symbol.setAttribute('aria-hidden', 'true');
+    symbol.textContent = STATUS_SYMBOLS[status];
+    term.append(symbol, ' ', translate(label));
+    count.textContent = '—';
+    byId('legend').append(term, count);
+    counters.set(status, count);
+  });
+
+  let mergedCount = 0;
+
+  /*
+   * Combines every enabled source. A long-distance train with the same number as a
+   * Cercanías train less than `crossFeedMergeDistance` away is the same train published
+   * twice: the Cercanías entry (line and own timestamp) is kept and gains the long-distance
+   * trip. Copies are returned, so each source's snapshot stays untouched.
+   */
+  function allTrains() {
+    const commuter = sources.get('cercanias')?.snapshot.trains ?? [];
+    const longDistance = sources.get('renfe')?.snapshot.trains ?? [];
+    const merged = new Map();
+    const hidden = new Set();
+    if (commuter.length && longDistance.length) {
+      const byNumber = new Map(commuter.filter((train) => train.trainId).map((train) => [train.trainId, train]));
+      for (const train of longDistance) {
+        const twin = byNumber.get(train.trainId);
+        if (!twin || merged.has(twin.key)) continue;
+        const distance = L.latLng(twin.latitude, twin.longitude).distanceTo([train.latitude, train.longitude]);
+        if (distance > UPDATE.crossFeedMergeDistance) continue;
+        hidden.add(train.key);
+        merged.set(twin.key, {
+          ...twin,
+          search: twin.search + ' ' + train.search,
+          listLabel: [twin.listLabel, ...train.tripIds].join(' · '),
+          details: [...twin.details,
+            ['Viaje en larga y media distancia', train.tripIds.join(', ') || null],
+            ['También publicado en', translate(SOURCES.renfe.label)]],
+        });
+      }
+    }
+    mergedCount = merged.size;
+    return [...sources.values()].flatMap((source) => source.snapshot.trains
+      .filter((train) => !hidden.has(train.key))
+      .map((train) => merged.get(train.key) ?? train));
+  }
+
+  const anyReceived = () => [...sources.values()].some((source) => source.receivedAt);
+
+  function renderFiltered() {
+    const search = query.value.trim().toLowerCase();
+    visible = allTrains().filter((train) =>
+      (!filter.value || filter.value === train.status) && (!search || train.search.includes(search)));
+    trainLayer.render(visible);
+    // Rebuilding an open select closes it, so options are only replaced when they change.
+    const options = visible.map((train) => [train.key, train.listLabel]);
+    const signature = options.flat().join('\n');
+    if (signature !== optionsSignature) {
+      optionsSignature = signature;
+      const selected = results.value;
+      results.replaceChildren(new Option(translate('Selecciona un tren'), ''),
+        ...options.map(([key, label]) => new Option(label, key)));
+      if (options.some(([key]) => key === selected)) results.value = selected;
+    }
+    locate.disabled = !results.value;
+    setText(byId('visible-count'), anyReceived() ? visible.length + translate(' trenes visibles') : translate('— trenes visibles'));
+  }
+
+  function renderTotals() {
+    const trains = allTrains();
+    const counts = Object.fromEntries([...counters.keys()].map((status) => [status, 0]));
+    for (const train of trains) counts[train.status]++;
+    const received = anyReceived();
+    for (const [status, count] of counters) setText(count, received ? counts[status] : '—');
+    setText(byId('total'), received ? trains.length : '—');
+    setText(byId('merge-note'), mergedCount
+      ? translate('Trenes publicados en dos fuentes y mostrados una sola vez: ') + mergedCount + '.' : '');
+  }
+
+  // The header badge and summary combine the state of every enabled source.
+  function renderConnection() {
+    const states = [...sources.values()].map((source) => source.state);
+    let state;
+    if (!states.length) state = 'none';
+    else if (states.every((value) => value === 'ok')) state = 'ok';
+    else if (states.includes('offline')) state = 'offline';
+    else if (states.every((value) => value === 'paused')) state = 'paused';
+    else if (states.includes('error')) state = states.includes('ok') ? 'partial' : 'error';
+    else state = 'loading';
+    byId('connection-badge').dataset.state = state;
+    setText(byId('connection-label'), translate(CONNECTION_LABELS[state]));
+    const connected = states.filter((value) => value === 'ok').length;
+    setText(byId('connection'), states.length
+      ? connected + translate(' de ') + states.length + (states.length === 1 ? translate(' fuente conectada.') : translate(' fuentes conectadas.'))
+      : translate('Selecciona al menos un operador para ver trenes.'));
+  }
+
+  /*
+   * Freshness is judged by whether the source keeps changing, never by comparing its clock
+   * with ours: a clock-based test would depend on Renfe's timestamp correction and FGC
+   * publishes no timestamp at all.
+   */
+  function renderFreshness(source) {
+    if (!source.receivedAt) return;
+    const { staleAfter } = SOURCES[source.id];
+    const now = Date.now();
+    const timestamp = timestampMillis(source.snapshot.timestamp);
+    let message;
+    if (now - source.receivedAt > staleAfter) {
+      message = translate('Sin datos nuevos desde hace ') + formatDuration(now - source.receivedAt) +
+        translate('. Se muestran las últimas posiciones recibidas.');
+    } else if (now - source.changedAt > staleAfter) {
+      message = (timestamp ? translate('La hora de la fuente no avanza') : translate('Las posiciones no cambian')) +
+        translate(' desde hace ') + formatDuration(now - source.changedAt) + translate('. Podrían estar desactualizadas.');
+    } else if (!source.changes) {
+      // Nothing can be claimed about updates until a change has actually been observed.
+      message = translate('Comprobando si la fuente actualiza sus datos. Las posiciones pueden no corresponder al instante actual.');
+    } else if (timestamp) {
+      message = translate('La fuente está actualizando los datos. Las posiciones pueden no corresponder al instante actual.');
+    } else {
+      message = translate('La fuente no indica la hora de sus datos. Las posiciones cambian con normalidad, ') +
+        translate('pero pueden no corresponder al instante actual.');
+    }
+    setText(source.fields.freshness, message);
+  }
+
+  function handleData(source, data, time) {
+    // An empty but valid response is more likely a publishing glitch than an empty network.
+    if (!data.trains.length && source.snapshot.trains.length) {
+      setText(source.fields.note,
+        translate('La última respuesta no contiene trenes válidos. Se mantienen las posiciones anteriores.'));
+      return;
+    }
+    // Sources without a timestamp count as changed when any published position changes.
+    const signature = data.timestamp ??
+      data.trains.map((train) => train.key + '@' + train.latitude + ',' + train.longitude).join('|');
+    if (signature !== source.signature) {
+      if (source.signature) source.changes++;
+      source.signature = signature;
+      source.changedAt = time;
+    }
+    source.snapshot = data;
+    source.receivedAt = time;
+    const { fields } = source;
+    setText(fields.total, data.trains.length);
+    setText(fields.received, formatTime(time));
+    const timestamp = timestampMillis(data.timestamp);
+    setText(fields['source-time'], timestamp
+      ? formatTimestamp(data.timestamp) + (data.timestampCorrected ? translate(' (corregida)') : '') : translate('Sin información'));
+    fields['raw-row'].hidden = !data.timestampCorrected;
+    if (data.timestampCorrected) setText(fields['raw-time'], formatTimestamp(data.rawTimestamp));
+    setText(fields.offset, timestamp
+      ? (time >= timestamp ? '' : '−') + formatDuration(Math.abs(time - timestamp)) : translate('Sin información'));
+    setText(fields.note, [
+      data.trains.length ? '' : translate('La respuesta no contiene trenes válidos.'),
+      data.invalid ? translate('Registros omitidos por coordenadas o identificadores inválidos: ') + data.invalid + '.' : '',
+      data.duplicates ? translate('Registros repetidos del mismo tren agrupados: ') + data.duplicates + '.' : '',
+    ].filter(Boolean).join(' '));
+    renderFiltered();
+    renderTotals();
+    renderFreshness(source);
+  }
+
+  function enableSource(id) {
+    const panel = byId('source-panel-template').content.firstElementChild.cloneNode(true);
+    const fields = Object.fromEntries([...panel.querySelectorAll('[data-field]')]
+      .map((element) => [element.dataset.field, element]));
+    fields.name.textContent = translate(SOURCES[id].label);
+    const source = {
+      id, panel, fields, state: 'loading', snapshot: { trains: [], timestamp: null },
+      receivedAt: 0, changedAt: 0, changes: 0, signature: '',
+    };
+    sources.set(id, source);
+    source.poller = startPolling(id, {
+      onData: (data, time) => handleData(source, data, time),
+      onStatus(state, message) {
+        source.state = state;
+        setText(fields.status, translate(message));
+        renderConnection();
+      },
+      onSchedule: (time) => setText(fields.next, time ? formatTime(time) : '—'),
+    });
+  }
+
+  function disableSource(id) {
+    const source = sources.get(id);
+    source.poller.stop();
+    source.panel.remove();
+    sources.delete(id);
+  }
+
+  // Applies a new selection: stops removed sources and starts added ones, nothing else.
+  function applySources(ids) {
+    for (const id of [...sources.keys()]) if (!ids.includes(id)) disableSource(id);
+    for (const id of Object.keys(SOURCES)) if (ids.includes(id) && !sources.has(id)) enableSource(id);
+    const ordered = Object.keys(SOURCES).filter((id) => sources.has(id));
+    byId('source-panels').replaceChildren(...ordered.map((id) => sources.get(id).panel));
+    renderFiltered();
+    renderTotals();
+    renderConnection();
+  }
+
+  renderSourceOptions(byId('source-options'), applySources, { formatLabel: translate });
+  applySources(loadEnabledSources());
+
+  query.addEventListener('input', renderFiltered);
+  query.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') return;
+    const key = visible.length === 1 ? visible[0].key : results.value;
+    if (key) trainLayer.focus(key);
+  });
+  filter.addEventListener('change', renderFiltered);
+  results.addEventListener('change', () => { locate.disabled = !results.value; });
+  locate.addEventListener('click', () => trainLayer.focus(results.value));
+  byId('clear').addEventListener('click', () => {
+    query.value = filter.value = results.value = byId('postal-code').value = '';
+    byId('postal-status').textContent = '';
+    renderFiltered();
+  });
+
+  // Postal codes only move the map; they never hide trains or change the filters.
+  byId('postal-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const code = byId('postal-code').value.trim();
+    const status = byId('postal-status');
+    if (!isPostalCode(code)) {
+      status.textContent = translate('Introduce un código postal español de 5 cifras.');
+      return;
+    }
+    status.textContent = translate('Buscando ') + code + '…';
+    try {
+      const place = await findPostalCode(code);
+      if (!place) {
+        status.textContent = translate('No se encontró el código postal ') + code + '.';
+        return;
+      }
+      const zoom = place.bounds
+        ? Math.min(Math.max(map.getBoundsZoom(L.latLngBounds(place.bounds), false, L.point(40, 40)),
+          MAP_CONFIG.postalMinZoom), MAP_CONFIG.postalZoom)
+        : MAP_CONFIG.postalZoom;
+      moveView(map, place.center, zoom);
+      status.textContent = translate('Mapa centrado en ') + code + ' · ' + place.name + translate(' (ubicación aproximada).');
+    } catch {
+      status.textContent = translate('No se pudo cargar el listado de códigos postales. Inténtalo de nuevo.');
+    }
+  });
+  byId('reset-map').addEventListener('click', () => moveView(map, MAP_CONFIG.center, MAP_CONFIG.zoom));
+  byId('refresh').addEventListener('click', () => {
+    for (const source of sources.values()) source.poller.refresh();
+  });
+  new ResizeObserver(() => map.invalidateSize({ pan: false })).observe(map.getContainer());
+  // Freshness depends on elapsed time, so it is re-evaluated even when no response arrives.
+  setInterval(() => sources.forEach(renderFreshness), UPDATE.freshnessCheck);
+}
+
+if (globalThis.L) startApplication();
+else byId('connection').textContent = translate('No se pudo cargar el mapa. Recarga la página para volver a intentarlo.');
