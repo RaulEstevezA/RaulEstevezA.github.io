@@ -6,8 +6,19 @@
 
   "demos": [
     {
+      "name": "Spain Rail Live",
+      "display_order": 1,
+      "description_en": "Live map of train positions published as open data by Renfe and FGC, with independent source polling, search, status and operator filters, postcode navigation and automatic updates.",
+      "description_es": "Mapa en vivo de las posiciones de tren publicadas como datos abiertos por Renfe y FGC, con consulta independiente de fuentes, búsqueda, filtros por estado y operador, navegación por código postal y actualizaciones automáticas.",
+      "technologies": ["JavaScript", "Leaflet", "Open Data APIs", "Cloudflare Workers", "OpenStreetMap"],
+      "image": "/img/thumbs/spain_rail_live.webp",
+      "schema": {"applicationCategory": "WebApplication"},
+      "demo_url": "/demos/Spain_Rail_Live/",
+      "repository_url": "https://github.com/RaulEstevezA/spain_rail_live"
+    },
+    {
       "name": "ERP Flutter",
-      "display_order": 3,
+      "display_order": 4,
       "badge_en": "Professional practice · Reinterpreted demo",
       "badge_es": "Práctica real · Demo reinterpretada",
       "featured": true,
@@ -21,7 +32,7 @@
     },
     {
       "name": "Flutter Shop Admin",
-      "display_order": 1,
+      "display_order": 2,
       "description_en": "Browser demo of a Flutter store-management app with authentication, product CRUD, validated forms and image uploads. It uses a local simulated backend, so every visitor's changes stay in their browser.",
       "description_es": "Demo para navegador de una aplicación Flutter de gestión de tienda con autenticación, CRUD de productos, formularios validados y subida de imágenes. Utiliza un backend local simulado, por lo que los cambios de cada visitante permanecen en su navegador.",
       "technologies": ["Flutter", "Dart", "Riverpod", "Clean Architecture", "go_router", "Formz"],
@@ -32,7 +43,7 @@
     },
     {
       "name": "Cinema App",
-      "display_order": 2,
+      "display_order": 3,
       "description_en": "Flutter app to discover movies: listings, search, genres, movie details with cast and favourites. Web build with local data (Wikidata and Wikimedia Commons).",
       "description_es": "App Flutter para descubrir películas: cartelera, búsqueda, géneros, ficha con reparto y favoritos. Versión web con datos locales (Wikidata y Wikimedia Commons).",
       "technologies": ["Flutter", "Dart", "Riverpod", "Clean Architecture", "go_router", "Drift · SQLite"],
@@ -43,7 +54,7 @@
     },
     {
       "name": "Harvard AI Demos",
-      "display_order": 4,
+      "display_order": 5,
       "description_en": "Twelve interactive games, puzzles and visual demonstrations based on Harvard CS50 AI projects, with step-by-step explanations of search, knowledge, optimization and learning algorithms.",
       "description_es": "Doce juegos, puzles y demostraciones visuales basados en proyectos de Harvard CS50 AI, con explicaciones paso a paso de algoritmos de búsqueda, conocimiento, optimización y aprendizaje.",
       "technologies": ["Artificial Intelligence", "JavaScript", "HTML", "CSS", "Canvas"],
@@ -55,6 +66,7 @@
     },
     {
       "name": "E-Plant",
+      "display_order": 7,
       "description_en": "Interactive plant shop built with React and Redux, featuring product categories and a complete shopping-cart flow.",
       "description_es": "Tienda de plantas interactiva creada con React y Redux, con categorías de productos y un flujo completo de carrito de compra.",
       "technologies": ["React", "Redux", "Vite", "GitHub Pages"],
@@ -65,6 +77,7 @@
     },
     {
       "name": "DuckyWare",
+      "display_order": 6,
       "description_en": "Browser demo of a Django hardware e-commerce store with category catalog, live search, stock-aware cart, discounts, checkout and user profiles. The Django backend is simulated in the browser, so every visitor's changes stay local.",
       "description_es": "Demo para navegador de una tienda e-commerce de hardware en Django con catálogo por categorías, búsqueda dinámica, carrito con control de stock, descuentos, checkout y perfiles de usuario. El backend Django se simula en el navegador, por lo que los cambios de cada visitante permanecen en local.",
       "technologies": ["Python", "Django", "SQL", "JavaScript", "Bootstrap"],
