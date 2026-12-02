@@ -515,8 +515,64 @@ button:disabled { color: var(--muted); }
 .STOPPED_AT { background: #9c4221; }
 .INCOMING_AT { background: #14633d; }
 .train-marker__symbol { display: flex; align-items: center; gap: var(--space-4); }
+/* Delay badge on the marker's top-right corner; the number carries the meaning, not the colour. */
+.delay-badge {
+  position: absolute;
+  inset: -9px -12px auto auto;
+  min-inline-size: 1.25rem;
+  padding: 0 3px;
+  border: 1.5px solid white;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  line-height: 1.25;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.delay-badge--minor { background: #fbbf24; color: #1f2328; }
+.delay-badge--major { background: #c62828; color: white; }
+.delay-badge--inline { position: static; display: inline-block; font-weight: 700; }
+/* Position unchanged for minutes while not stopped at a station: possibly frozen data. */
+.train-marker--still { border-style: dashed; opacity: 0.6; }
+.status-symbol--still { border: 2px dashed currentColor; background: #444c56; opacity: 0.6; }
 .leaflet-popup-content dd { margin: 0 0 var(--space-4); overflow-wrap: anywhere; }
 .leaflet-popup-content dt { font-weight: 700; }
+/* Compact train popup: the essentials only, so it does not cover a phone's map. */
+.train-popup__title { margin: 0 0 var(--space-4); font-size: 0.9375rem; font-weight: 700; }
+.train-popup dl { margin: 0; }
+.train-popup__more {
+  min-block-size: 36px;
+  margin-block-start: var(--space-4);
+  padding: var(--space-4) var(--space-12);
+  border: 0;
+  border-radius: var(--radius);
+  background: #0969da;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+}
+/* Every detail of the selected train, at the top of the side panel. */
+.monitor .train-panel {
+  margin-block: 0 var(--space-16);
+  padding: var(--space-12);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+}
+.train-panel__header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-12); }
+.train-panel__header h2 { overflow-wrap: anywhere; }
+.train-panel__header h2:focus { outline: none; }
+.train-panel__details { margin: var(--space-12) 0 0; font-size: 0.875rem; }
+.train-panel__details dt { font-weight: 600; }
+.train-panel__details dd { margin: 0 0 var(--space-4); color: var(--muted); overflow-wrap: anywhere; }
+.monitor .train-panel__notice { color: var(--muted); font-size: 0.875rem; font-style: italic; }
+/* Scheduled stops in the selected train's panel. */
+.schedule { margin-block: var(--space-12); padding-block-start: var(--space-4); border-block-start: 1px solid var(--border); font-size: 0.875rem; }
+.monitor .schedule p { margin: var(--space-4) 0; }
+.schedule summary { cursor: pointer; font-weight: 700; }
+.schedule__stops { margin: var(--space-4) 0; padding-inline-start: 1.5rem; }
+.schedule__stops time { font-variant-numeric: tabular-nums; }
+.schedule__stop--passed { color: var(--muted); }
+.schedule__stop--current { font-weight: 700; color: var(--accent); }
+.schedule__note { color: var(--muted); font-size: 0.75rem; }
 
 @media (max-width: 768px) {
   .dashboard { overflow: auto; }
@@ -528,7 +584,7 @@ button:disabled { color: var(--muted); }
 /* Larger hit areas for touch input. */
 @media (pointer: coarse) {
   .monitor input:not([type="checkbox"]), .monitor select, .monitor button, .map-actions button,
-  .source-option, .app-header__back { min-block-size: 44px; }
+  .source-option, .app-header__back, .train-popup__more { min-block-size: 44px; }
 }
 
 @media (max-width: 600px) {

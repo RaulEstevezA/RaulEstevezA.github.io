@@ -1,9 +1,10 @@
 /** Connects the dashboard controls, train layer and one poller per enabled data source. */
-import { createTrainLayer, initializeMap, moveView } from './map.js';
-import { CONNECTION_LABELS, MAP_CONFIG, SOURCES, STATUS, STATUS_SYMBOLS, UPDATE } from './config.js';
+import { createTrainLayer, delayBand, initializeMap, moveView } from './map.js';
+import { CERCANIAS_AREAS, CONNECTION_LABELS, CONTACT_EMAIL, DELAY, MAP_CONFIG, SOURCES, STATUS, STATUS_SYMBOLS, UPDATE } from './config.js';
 import { startPolling } from './polling.js';
 import { findPostalCode, isPostalCode } from './postal.js';
 import { loadEnabledSources, renderSourceOptions } from './sources.js';
+import { cercaniasArea, loadTimetableIndex, productOf, timetableDate } from './timetable.js';
 
 import { english, localizeMapPage, translate } from './map-language.js';
 
@@ -32,9 +33,11 @@ const setText = (element, text) => {
 
 function startApplication() {
   const map = initializeMap();
-  const trainLayer = createTrainLayer(map, formatTimestamp);
+  const trainLayer = createTrainLayer(map, formatTimestamp, byId('train-panel'));
   const query = byId('query');
   const filter = byId('status-filter');
+  const serviceFilter = byId('service-filter');
+  const delayFilter = byId('delay-filter');
   const results = byId('results');
   const locate = byId('locate');
   const counters = new Map();
@@ -42,6 +45,7 @@ function startApplication() {
   const sources = new Map();
   let visible = [];
   let optionsSignature = '';
+  let servicesSignature = '';
 
   Object.entries(STATUS).forEach(([status, label]) => {
     filter.add(new Option(translate(label), status));
@@ -58,6 +62,103 @@ function startApplication() {
   });
 
   let mergedCount = 0;
+
+  /*
+   * When each train's published position last changed, by train key. `moved` is false
+   * until a change has been seen, so the time is then only a lower bound.
+   */
+  const sightings = new Map();
+
+  function recordSightings(source, trains, time) {
+    const current = new Set();
+    for (const train of trains) {
+      current.add(train.key);
+      const seen = sightings.get(train.key);
+      if (!seen || seen.latitude !== train.latitude || seen.longitude !== train.longitude) {
+        sightings.set(train.key, { latitude: train.latitude, longitude: train.longitude, since: time, moved: !!seen });
+      }
+    }
+    for (const key of sightings.keys()) {
+      if (key.startsWith(source.id + ':') && !current.has(key)) sightings.delete(key);
+    }
+  }
+
+  /*
+   * Adds `still` ({ for, exact, flagged }) to trains whose position has not changed for
+   * `stillAfter`. Nothing is claimed while the whole source looks stale: the source panel
+   * already warns about that, and every train would otherwise be flagged.
+   */
+  function withStillness(train, now) {
+    const seen = sightings.get(train.key);
+    const source = sources.get(train.source);
+    if (!seen || !source || now - source.changedAt > SOURCES[train.source].staleAfter) return train;
+    const elapsed = now - seen.since;
+    if (elapsed < UPDATE.stillAfter) return train;
+    return { ...train, still: { for: elapsed, exact: seen.moved, flagged: train.status !== 'STOPPED_AT' } };
+  }
+
+  /*
+   * Service keys used by the service filter: "ld:<product>" for long distance (from the
+   * timetable; "ld:" when unknown), "cer:<area>:<line>" for Cercanías and "fgc:<line>".
+   * Long-distance trains also get their product in the title and search text.
+   */
+  function withService(train) {
+    if (train.source === 'renfe') {
+      const product = productOf(train.trainId);
+      if (!product) return { ...train, services: ['ld:'] };
+      return {
+        ...train, product, services: ['ld:' + product],
+        title: 'Renfe · ' + product + ' · ' + (train.trainId ?? train.tripIds[0]),
+        listLabel: train.listLabel.replace('Renfe · ', 'Renfe · ' + product + ' · '),
+        search: train.search + ' ' + product.toLowerCase(),
+      };
+    }
+    if (train.source === 'cercanias') {
+      const area = train.tripIds.map(cercaniasArea).find(Boolean);
+      const city = area && CERCANIAS_AREAS[area];
+      return {
+        ...train, services: train.lines.map((line) => 'cer:' + (area ?? '') + ':' + line),
+        search: city ? train.search + ' ' + city.toLowerCase() : train.search,
+      };
+    }
+    return { ...train, services: train.lines.map((line) => 'fgc:' + line) };
+  }
+
+  function serviceLabel(key) {
+    const [kind, first, second] = key.split(':');
+    if (kind === 'ld') return first || translate('Sin clasificar');
+    if (kind === 'cer') return (CERCANIAS_AREAS[first] ?? translate('Otro núcleo')) + ' · ' + second;
+    return first;
+  }
+
+  const SERVICE_GROUPS = [['ld', 'Renfe · Alta velocidad, larga y media distancia'],
+    ['cer', 'Renfe · Cercanías y Rodalies'], ['fgc', 'FGC · Ferrocarrils de la Generalitat de Catalunya']];
+  const naturalOrder = new Intl.Collator('es', { numeric: true }).compare;
+
+  // Offers only the services present in the current data; keeps the selection if it still exists.
+  function renderServiceOptions(trains) {
+    const keys = [...new Set(trains.flatMap((train) => train.services))].sort((a, b) => naturalOrder(serviceLabel(a), serviceLabel(b)));
+    const signature = keys.join('|');
+    if (signature === servicesSignature) return;
+    servicesSignature = signature;
+    const selected = serviceFilter.value;
+    const groups = SERVICE_GROUPS.map(([kind, label]) => {
+      const group = document.createElement('optgroup');
+      group.label = translate(label);
+      group.append(...keys.filter((key) => key.startsWith(kind + ':')).map((key) => new Option(serviceLabel(key), key)));
+      return group;
+    }).filter((group) => group.children.length);
+    serviceFilter.replaceChildren(new Option(translate('Todos los servicios'), ''), ...groups);
+    serviceFilter.value = keys.includes(selected) ? selected : '';
+  }
+
+  const DELAY_FILTERS = Object.freeze({
+    ontime: (train) => train.delay !== null && train.delay < DELAY.minor,
+    late: (train) => train.delay !== null && train.delay >= DELAY.minor,
+    major: (train) => train.delay !== null && train.delay >= DELAY.major,
+    unknown: (train) => train.delay === null,
+    still: (train) => !!train.still?.flagged,
+  });
 
   /*
    * Combines every enabled source. A long-distance train with the same number as a
@@ -80,6 +181,9 @@ function startApplication() {
         hidden.add(train.key);
         merged.set(twin.key, {
           ...twin,
+          // Both feeds publish delays for these trains; Cercanías is preferred, like its position.
+          delay: twin.delay ?? train.delay,
+          canceled: twin.canceled || train.canceled,
           search: twin.search + ' ' + train.search,
           listLabel: [twin.listLabel, ...train.tripIds].join(' · '),
           details: [...twin.details,
@@ -89,17 +193,22 @@ function startApplication() {
       }
     }
     mergedCount = merged.size;
+    const now = Date.now();
     return [...sources.values()].flatMap((source) => source.snapshot.trains
       .filter((train) => !hidden.has(train.key))
-      .map((train) => merged.get(train.key) ?? train));
+      .map((train) => withService(withStillness(merged.get(train.key) ?? train, now))));
   }
 
   const anyReceived = () => [...sources.values()].some((source) => source.receivedAt);
 
   function renderFiltered() {
     const search = query.value.trim().toLowerCase();
-    visible = allTrains().filter((train) =>
-      (!filter.value || filter.value === train.status) && (!search || train.search.includes(search)));
+    const trains = allTrains();
+    renderServiceOptions(trains);
+    const delayTest = DELAY_FILTERS[delayFilter.value];
+    visible = trains.filter((train) =>
+      (!filter.value || filter.value === train.status) && (!search || train.search.includes(search)) &&
+      (!serviceFilter.value || train.services.includes(serviceFilter.value)) && (!delayTest || delayTest(train)));
     trainLayer.render(visible);
     // Rebuilding an open select closes it, so options are only replaced when they change.
     const options = visible.map((train) => [train.key, train.listLabel]);
@@ -122,6 +231,10 @@ function startApplication() {
     const received = anyReceived();
     for (const [status, count] of counters) setText(count, received ? counts[status] : '—');
     setText(byId('total'), received ? trains.length : '—');
+    // Only counted while some enabled source has delivered delays.
+    const delays = [...sources.values()].some((source) => source.snapshot.delayed != null);
+    setText(byId('delayed-total'), received && delays
+      ? trains.filter((train) => delayBand(train.delay)).length : '—');
     setText(byId('merge-note'), mergedCount
       ? translate('Trenes publicados en dos fuentes y mostrados una sola vez: ') + mergedCount + '.' : '');
   }
@@ -190,8 +303,12 @@ function startApplication() {
     }
     source.snapshot = data;
     source.receivedAt = time;
+    recordSightings(source, data.trains, time);
     const { fields } = source;
     setText(fields.total, data.trains.length);
+    fields['delay-row'].hidden = !SOURCES[source.id].delaysUrl;
+    setText(fields.delays, data.delayed == null ? translate('No disponibles')
+      : data.delayed + translate(' de ') + data.trains.length + translate(' trenes'));
     setText(fields.received, formatTime(time));
     const timestamp = timestampMillis(data.timestamp);
     setText(fields['source-time'], timestamp
@@ -236,6 +353,7 @@ function startApplication() {
     source.poller.stop();
     source.panel.remove();
     sources.delete(id);
+    for (const key of sightings.keys()) if (key.startsWith(id + ':')) sightings.delete(key);
   }
 
   // Applies a new selection: stops removed sources and starts added ones, nothing else.
@@ -252,7 +370,16 @@ function startApplication() {
   renderSourceOptions(byId('source-options'), applySources, { formatLabel: translate });
   applySources(loadEnabledSources());
 
+  // Station names and long-distance products arrive with the timetable index.
+  loadTimetableIndex().then((loaded) => {
+    if (!loaded) return;
+    renderFiltered();
+    renderTotals();
+  });
+
   query.addEventListener('input', renderFiltered);
+  serviceFilter.addEventListener('change', renderFiltered);
+  delayFilter.addEventListener('change', renderFiltered);
   query.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter') return;
     const key = visible.length === 1 ? visible[0].key : results.value;
@@ -262,7 +389,7 @@ function startApplication() {
   results.addEventListener('change', () => { locate.disabled = !results.value; });
   locate.addEventListener('click', () => trainLayer.focus(results.value));
   byId('clear').addEventListener('click', () => {
-    query.value = filter.value = results.value = byId('postal-code').value = '';
+    query.value = filter.value = serviceFilter.value = delayFilter.value = results.value = byId('postal-code').value = '';
     byId('postal-status').textContent = '';
     renderFiltered();
   });
@@ -296,6 +423,32 @@ function startApplication() {
   byId('reset-map').addEventListener('click', () => moveView(map, MAP_CONFIG.center, MAP_CONFIG.zoom));
   byId('refresh').addEventListener('click', () => {
     for (const source of sources.values()) source.poller.refresh();
+  });
+  /*
+   * The page sends nothing itself: the contact link opens the visitor's email with the
+   * state needed to reproduce a problem, which they can read and delete before sending.
+   */
+  byId('contact-link').addEventListener('click', (event) => {
+    const filters = [['búsqueda', query.value], ['estado', filter.value], ['servicio', serviceFilter.value],
+      ['retraso', delayFilter.value]].filter(([, value]) => value).map(([name, value]) => name + '=' + value);
+    const selected = trainLayer.selected();
+    const details = [
+      'Fecha: ' + new Date().toISOString(),
+      'Página: ' + location.href,
+      'Idioma: ' + (english ? 'en' : 'es') + ' · Tema: ' + (document.documentElement.dataset.theme ?? '—'),
+      'Navegador: ' + navigator.userAgent,
+      'Ventana: ' + innerWidth + '×' + innerHeight,
+      'Horarios: ' + (timetableDate() ?? 'no cargados'),
+      'Filtros: ' + (filters.join(', ') || 'ninguno'),
+      'Tren seleccionado: ' + (selected ? selected.title + ' (' + selected.key + ')' : 'ninguno'),
+      ...(sources.size ? [...sources.values()].map((source) => 'Fuente ' + source.id + ': ' + source.state + ' · ' +
+        source.snapshot.trains.length + ' trenes · recibida ' + (source.receivedAt
+          ? new Date(source.receivedAt).toISOString() : 'nunca') + ' · ' + source.fields.status.textContent)
+        : ['Fuentes: ninguna activa']),
+    ];
+    event.currentTarget.href = 'mailto:' + CONTACT_EMAIL +
+      '?subject=' + encodeURIComponent(translate('Spain Rail Live: error o sugerencia')) +
+      '&body=' + encodeURIComponent('\n\n\n-- \n' + translate('Datos técnicos (puedes borrarlos):') + '\n' + details.join('\n'));
   });
   new ResizeObserver(() => map.invalidateSize({ pan: false })).observe(map.getContainer());
   // Freshness depends on elapsed time, so it is re-evaluated even when no response arrives.

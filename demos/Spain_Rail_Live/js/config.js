@@ -9,7 +9,21 @@ export const UPDATE = Object.freeze({
   motionShare: 0.8, maxAnimatedDistance: 5000,
   // Some regional trains appear in both Renfe feeds; same number this close means same train.
   crossFeedMergeDistance: 1000,
+  // A train whose published position has not changed for this long is flagged; trains
+  // stopped at a station are only described, since long stops are normal there.
+  stillAfter: 300000,
 });
+
+/*
+ * Delay bands in seconds, as published by Renfe's trip updates. Under `minor` counts as on
+ * time (Renfe measures Cercanías punctuality with a three-minute margin); from `major` on
+ * the delay is shown as severe. Larger values are shown as published: a four-hour delay
+ * can be real, so nothing is discarded except what cannot be a delay at all.
+ */
+/** Address shown at the end of the side panel for errors and suggestions. */
+export const CONTACT_EMAIL = 'contact.raulesteveza@gmail.com';
+
+export const DELAY = Object.freeze({ minor: 180, major: 900, maxPlausible: 86400 });
 
 /*
  * Data sources. Each enabled source is polled independently; a disabled source makes no
@@ -24,6 +38,8 @@ export const SOURCES = Object.freeze({
     operator: 'Renfe',
     // Cloudflare Worker proxy: the Renfe feed sends no CORS headers.
     url: 'https://spain-rail-live-api.tevezabella.workers.dev',
+    // Optional delays (GTFS-Realtime trip updates); positions are still shown without them.
+    delaysUrl: 'https://spain-rail-live-api.tevezabella.workers.dev/retrasos',
     // This feed's timestamp runs behind by Madrid's UTC offset (positions themselves are
     // current), so the offset in force at that moment is added back. See README.
     timestampFix: 'madrid-offset',
@@ -39,6 +55,7 @@ export const SOURCES = Object.freeze({
     operator: 'Renfe',
     // Same Worker, separate route: this feed sends no CORS headers either.
     url: 'https://spain-rail-live-api.tevezabella.workers.dev/cercanias',
+    delaysUrl: 'https://spain-rail-live-api.tevezabella.workers.dev/cercanias/retrasos',
     // Renfe republishes this feed about every 20 seconds and the Worker caches it as long.
     interval: 20000,
     staleAfter: 80000,
@@ -58,6 +75,13 @@ export const SOURCES = Object.freeze({
     staleAfter: 300000,
     dataUrl: 'https://dadesobertes.fgc.cat/explore/dataset/posicionament-dels-trens/',
   }),
+});
+
+// Cercanías areas by the first two digits of their trip IDs (Renfe GTFS).
+export const CERCANIAS_AREAS = Object.freeze({
+  10: 'Madrid', 20: 'Asturias', 30: 'Sevilla', 31: 'Cádiz', 32: 'Málaga', 40: 'Valencia',
+  41: 'Murcia/Alicante', 45: 'Cartagena', 46: 'Ferrol', 47: 'León', 51: 'Rodalies de Catalunya',
+  60: 'Bilbao', 61: 'San Sebastián', 62: 'Santander', 70: 'Zaragoza',
 });
 
 export const STATUS = Object.freeze({

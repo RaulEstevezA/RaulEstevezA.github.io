@@ -47,6 +47,14 @@
 
     <main class="workspace">
       <aside class="monitor" aria-label="Monitorización ferroviaria" data-en-label="Railway monitoring">
+        <!-- Filled with every detail of the train last opened on the map. -->
+        <section class="train-panel" id="train-panel" aria-labelledby="train-panel-title" hidden>
+          <div class="train-panel__header">
+            <h2 id="train-panel-title" data-field="title" tabindex="-1"></h2>
+            <button type="button" data-field="close" data-en="Close">Cerrar</button>
+          </div>
+          <div data-field="body"></div>
+        </section>
         <fieldset>
           <legend data-en="Search and filter">Buscar y filtrar</legend>
           <label for="query" data-en="Train, trip or line">Tren, viaje o línea</label>
@@ -54,6 +62,17 @@
           <p class="field-hint" id="query-hint" data-en="Press Enter to locate a single match.">Pulsa Intro para localizar una coincidencia única.</p>
           <label for="status-filter" data-en="Status">Estado</label>
           <select id="status-filter"><option value="" data-en="All statuses">Todos los estados</option></select>
+          <label for="service-filter" data-en="Service or line">Servicio o línea</label>
+          <select id="service-filter"><option value="" data-en="All services">Todos los servicios</option></select>
+          <label for="delay-filter" data-en="Delay">Retraso</label>
+          <select id="delay-filter">
+            <option value="" data-en="Any delay">Cualquier retraso</option>
+            <option value="ontime" data-en="On time (under 3 min)">En hora (menos de 3 min)</option>
+            <option value="late" data-en="3 min or more">3 min o más</option>
+            <option value="major" data-en="15 min or more">15 min o más</option>
+            <option value="unknown" data-en="No published delay">Sin retraso publicado</option>
+            <option value="still" data-en="Position unchanged">Posición sin cambios</option>
+          </select>
           <button id="clear" type="button" data-en="Clear filters">Limpiar filtros</button>
           <label for="results" data-en="Train to locate">Tren para localizar</label>
           <select id="results"><option value="" data-en="Select a train">Selecciona un tren</option></select>
@@ -79,6 +98,7 @@
           <p id="connection" data-en="Loading positions…">Cargando posiciones…</p>
           <dl class="stats">
             <dt data-en="Total trains">Total de trenes</dt><dd id="total">—</dd>
+            <dt data-en="Delayed 3 min or more">Con 3 min o más de retraso</dt><dd id="delayed-total">—</dd>
           </dl>
           <p class="field-hint" id="merge-note"></p>
           <button id="refresh" type="button" data-en="Refresh data">Actualizar datos</button>
@@ -94,6 +114,9 @@
             <p data-field="freshness" data-en="Waiting for the first update.">Esperando la primera recepción.</p>
             <dl class="stats">
               <dt data-en="Trains">Trenes</dt><dd data-field="total">—</dd>
+              <div class="stats__row" data-field="delay-row" hidden>
+                <dt data-en="Published delays">Retrasos publicados</dt><dd data-field="delays">—</dd>
+              </div>
               <dt data-en="Last received">Última recepción</dt><dd data-field="received">—</dd>
               <dt data-en="Source timestamp">Hora indicada por la fuente</dt><dd data-field="source-time">—</dd>
               <div class="stats__row" data-field="raw-row" hidden>
@@ -112,6 +135,12 @@
           sin afiliación con Renfe, Adif ni FGC. Códigos postales de</span> <a href="https://www.geonames.org/">GeoNames</a>
           <span data-en="(CC BY 4.0), with approximate locations. Coverage is limited to selected operators. Use official sources to plan journeys.">(CC BY 4.0), con ubicación aproximada. No incluye todos los operadores ferroviarios. Consulta fuentes oficiales
           para planificar viajes.</span></p>
+        <section class="contact-note" aria-labelledby="contact-title">
+          <h2 id="contact-title" data-en="Errors and suggestions">Errores y sugerencias</h2>
+          <p><span data-en="Found an error or have a suggestion? Write to">¿Has visto un error o tienes alguna sugerencia? Escribe a</span>
+            <a id="contact-link" href="mailto:contact.raulesteveza@gmail.com">contact.raulesteveza@gmail.com</a></p>
+          <p class="field-hint" data-en="The email opens with technical details of this page already included, so the problem can be reproduced. You can delete them before sending.">El correo se abre con datos técnicos de esta página ya incluidos para poder reproducir el problema. Puedes borrarlos antes de enviarlo.</p>
+        </section>
       </aside>
       <section class="map-shell" aria-label="Mapa ferroviario" data-en-label="Railway map">
       <div class="map-actions">
@@ -122,6 +151,15 @@
       <details class="map-legend" open>
         <summary data-en="Legend">Leyenda</summary>
         <dl class="map-legend__list" id="legend"></dl>
+        <p class="map-legend__group">
+          <span class="delay-badge delay-badge--minor delay-badge--inline" aria-hidden="true">+5</span> <span data-en="Delay of 3 to 14 min">Retraso de 3 a 14 min</span>
+        </p>
+        <p class="map-legend__group">
+          <span class="delay-badge delay-badge--major delay-badge--inline" aria-hidden="true">+20</span> <span data-en="Delay of 15 min or more">Retraso de 15 min o más</span>
+        </p>
+        <p class="map-legend__group">
+          <span class="status-symbol status-symbol--still" aria-hidden="true">→</span> <span data-en="Position unchanged for 5 min or more">Posición sin cambios desde hace 5 min o más</span>
+        </p>
         <p class="map-legend__group">
           <span class="status-symbol status-symbol--cluster" aria-hidden="true">3</span> <span data-en="Cluster of nearby trains">Grupo de trenes cercanos</span>
         </p>
