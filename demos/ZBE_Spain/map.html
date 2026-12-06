@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Mapa de las Zonas de Bajas Emisiones de España según tu etiqueta ambiental." />
+    <title>Mapa | ZBE Spain</title>
+    <script>
+      /*
+       * Hides <main> before the first paint when the page will be shown in English, so the
+       * Spanish text of the HTML does not flash before it is translated. Same order as the
+       * language module (src/i18n/language.ts): stored `lang`, browser language, English.
+       * The language switcher removes the class once the translation is applied, and
+       * fade-in.css shows the content anyway after 1.5s if that never happens.
+       */
+      try {
+        var lang = localStorage.getItem('lang')
+        if (lang !== 'en' && lang !== 'es') lang = (navigator.language || '').slice(0, 2).toLowerCase()
+        if (lang !== 'es') document.documentElement.classList.add('i18n-pending')
+      } catch (error) {
+        // Storage is blocked: the page is shown without hiding, which is always safe.
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/map-DTl9Hk1N.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/label-picker-9OuH1KMz.js">
+    <link rel="stylesheet" crossorigin href="./assets/label-picker-DuiCe2Ig.css">
+    <link rel="stylesheet" crossorigin href="./assets/map-DzOpLMN7.css">
+  </head>
+  <body class="map-page">
+    <!-- Compact header so the map keeps most of the screen. -->
+    <header class="app-header">
+      <a class="app-header__brand" href="./index.html">
+        <svg
+          class="app-header__icon"
+          viewBox="0 0 32 32"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M9 5h14l5 9-5 13H9L4 14z" stroke-dasharray="3 3.2" />
+          <path d="M16 10v12m-4-4 4 4 4-4" />
+        </svg>
+        <span>ZBE Spain</span>
+      </a>
+      <div class="app-header__actions">
+        <a class="button app-header__back" href="./index.html">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M13 8H3m4-4L3 8l4 4" />
+          </svg>
+          <span data-en="Menu">Menú</span>
+        </a>
+        <div class="language-switch" role="group" aria-label="Idioma">
+          <button type="button" lang="en" aria-pressed="false">EN</button>
+          <button type="button" lang="es" aria-pressed="true">ES</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- On narrow screens the label and the route fields (panel-section--lead) go above the
+           map, and the route result and the rest below it; see map-page.css. -->
+      <aside class="side-panel" aria-label="Panel de control" data-en-label="Control panel">
+        <section class="panel-section panel-section--lead" aria-labelledby="panel-label-title">
+          <h2 id="panel-label-title" class="panel-section__title" data-en="Your label">Tu etiqueta</h2>
+          <fieldset class="label-picker label-picker--compact">
+            <legend class="visually-hidden" data-en="DGT environmental label">Etiqueta ambiental de la DGT</legend>
+            <div class="label-picker__options" id="label-options"></div>
+          </fieldset>
+          <p class="panel-section__hint" id="label-hint" role="status"></p>
+        </section>
+
+        <!-- Route planner: origin and destination, and the result of checking the route. -->
+        <section class="panel-section panel-section--lead route-planner" id="route-planner" aria-labelledby="route-title">
+          <h2 id="route-title" class="panel-section__title" data-en="Route">Ruta</h2>
+          <form class="route-end" data-end="origin" role="search" aria-labelledby="route-origin-label">
+            <label class="field__label" id="route-origin-label" for="route-origin" data-en="From">Origen</label>
+            <div class="route-end__row">
+              <input
+                class="input route-end__input"
+                id="route-origin"
+                type="search"
+                enterkeyhint="search"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Dirección o lugar, e Intro"
+                data-en-placeholder="Address or place, then Enter"
+                aria-describedby="route-origin-status"
+              />
+              <button
+                type="button"
+                class="button route-end__pick"
+                aria-pressed="false"
+                aria-label="Marcar el origen en el mapa"
+                data-en-label="Pick the origin on the map"
+                title="Marcar el origen en el mapa"
+              >
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 14.5s5-4.6 5-8.5a5 5 0 0 0-10 0c0 3.9 5 8.5 5 8.5z" />
+                  <circle cx="8" cy="6" r="1.8" />
+                </svg>
+              </button>
+            </div>
+            <p class="route-end__status" id="route-origin-status" role="status"></p>
+            <ul class="route-end__results" hidden></ul>
+          </form>
+          <form class="route-end" data-end="destination" role="search" aria-labelledby="route-destination-label">
+            <label class="field__label" id="route-destination-label" for="route-destination" data-en="To">Destino</label>
+            <div class="route-end__row">
+              <input
+                class="input route-end__input"
+                id="route-destination"
+                type="search"
+                enterkeyhint="search"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Dirección o lugar, e Intro"
+                data-en-placeholder="Address or place, then Enter"
+                aria-describedby="route-destination-status"
+              />
+              <button
+                type="button"
+                class="button route-end__pick"
+                aria-pressed="false"
+                aria-label="Marcar el destino en el mapa"
+                data-en-label="Pick the destination on the map"
+                title="Marcar el destino en el mapa"
+              >
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 14.5s5-4.6 5-8.5a5 5 0 0 0-10 0c0 3.9 5 8.5 5 8.5z" />
+                  <circle cx="8" cy="6" r="1.8" />
+                </svg>
+              </button>
+            </div>
+            <p class="route-end__status" id="route-destination-status" role="status"></p>
+            <ul class="route-end__results" hidden></ul>
+          </form>
+          <div class="route-planner__actions">
+            <button type="button" class="button route-planner__clear" id="route-clear" hidden data-en="Clear route">Borrar ruta</button>
+            <!-- Sums up the result on narrow screens, where it is below the map; see route-summary.ts. -->
+            <button type="button" class="route-status" id="route-status" hidden>
+              <span class="route-status__text"></span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                <path d="M8 3v10m-4-4 4 4 4-4" />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- Result of the route: its own section so narrow screens can show it below the map. -->
+        <section class="panel-section route-result-section" aria-label="Resultado de la ruta" data-en-label="Route result">
+          <div class="route-summary" id="route-summary" aria-live="polite"></div>
+        </section>
+
+        <!-- Details of the zone selected on the map or in the list below. -->
+        <section class="panel-section zone-panel" id="zone-panel" aria-labelledby="zone-title" hidden>
+          <div class="zone-panel__header">
+            <h2 id="zone-title" class="zone-panel__title" tabindex="-1"></h2>
+            <button
+              type="button"
+              class="button zone-panel__close"
+              aria-label="Cerrar la ficha de la zona"
+              data-en-label="Close the zone details"
+            >
+              ×
+            </button>
+          </div>
+          <div class="zone-panel__body"></div>
+        </section>
+
+        <section class="panel-section" aria-labelledby="zones-title">
+          <h2 id="zones-title" class="panel-section__title" data-en="Zones">Zonas</h2>
+          <div class="data-status">
+            <p class="data-status__text" id="data-status" role="status" data-state="loading">Cargando zonas de Atlas ZBE…</p>
+            <button class="button" id="data-retry" type="button" hidden data-en="Try again">Reintentar</button>
+          </div>
+          <div class="field">
+            <label class="field__label" for="zone-finder" data-en="Go to a zone">Ir a una zona</label>
+            <select class="select" id="zone-finder" disabled>
+              <option value="">Elige una zona</option>
+            </select>
+          </div>
+          <ul class="legend" id="legend" aria-label="Leyenda del mapa" data-en-label="Map legend"></ul>
+        </section>
+
+        <section class="panel-section" aria-label="Fuentes y licencias" data-en-label="Sources and licences">
+          <details class="credits">
+            <summary class="credits__summary" data-en="Sources and licences">Fuentes y licencias</summary>
+            <div class="credits__body">
+              <p>
+                <span data-en="Zones from">Zonas de</span>
+                <a href="https://atlaszbe.es" target="_blank" rel="noopener">Atlas ZBE</a>
+                (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>),
+                <span data-en="read on every visit from">leídas en cada visita de</span>
+                <a href="https://datos.atlaszbe.es/v1/" target="_blank" rel="noopener">datos.atlaszbe.es</a>.
+                <span data-en="Atlas ZBE credits its sources as follows (in Spanish):">Atlas ZBE acredita así sus fuentes:</span>
+              </p>
+              <ul class="credits__list" id="credits-list" lang="es"></ul>
+              <p>
+                <span data-en="Map ©">Mapa ©</span>
+                <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" data-en="OpenStreetMap contributors"
+                  >colaboradores de OpenStreetMap</a
+                >
+                · <a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>
+              </p>
+              <p>
+                <span data-en="Routes by">Rutas de</span>
+                <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a>
+                <span data-en="(public demo server)">(servidor público de demostración)</span> ·
+                <span data-en="Addresses and car parks with">Direcciones y aparcamientos con</span>
+                <a href="https://nominatim.org/" target="_blank" rel="noopener">Nominatim</a>.
+                <span
+                  data-en="Addresses and points are only sent to these services to find places, car parks and the route; nothing is saved."
+                  >Las direcciones y puntos solo se envían a estos servicios para encontrar lugares, aparcamientos y la ruta; no se guarda
+                  nada.</span
+                >
+              </p>
+            </div>
+          </details>
+        </section>
+      </aside>
+
+      <section class="map-shell" aria-label="Mapa" data-en-label="Map">
+        <div id="map" class="map" role="region" aria-label="Mapa interactivo de España" data-en-label="Interactive map of Spain"></div>
+        <noscript><p class="map-shell__noscript">Activa JavaScript para ver el mapa interactivo.</p></noscript>
+      </section>
+    </main>
+
+    <!-- Cloudflare Web Analytics -->
+    <script
+      type="module"
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token":"e39c213b71d04ecea667fe1a7c72f355"}'
+    ></script>
+    <!-- End Cloudflare Web Analytics -->
+  </body>
+</html>
