@@ -24,6 +24,9 @@
 
 .project-card:last-child { border-bottom: none; }
 
+/* No dividing line between "Featured" and "Other" projects (base.css draws one between sections). */
+body[data-page="projects"] section + section { border-top: none; }
+
 .project-thumb-wrap {
   grid-column: 1;
   grid-row: 1;
