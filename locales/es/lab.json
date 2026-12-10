@@ -12,5 +12,7 @@
   "games_kicker_other": "{count} juegos para navegador",
   "games_heading": "Juegos",
   "games_description": "Juega a un proyecto arcade clásico o aprende SQL, APIs REST y Git mediante retos interactivos.",
-  "games_link": "Explorar juegos →"
+  "games_link": "Explorar juegos →",
+  "organization_description": "Una organización que fundé para aprender informática a través de la práctica.",
+  "organization_link": "Visitar la web ↗"
 }
