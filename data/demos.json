@@ -8,8 +8,8 @@
     {
       "name": "ZBE Spain",
       "display_order": 1,
-      "description_en": "Map of Spain's low emission zones with their current rules for each DGT environmental label. It checks whether a car route enters a restricted zone and shows how far you can drive before the boundary. Zones are loaded live from Atlas ZBE open data.",
-      "description_es": "Mapa de las zonas de bajas emisiones de España con sus reglas actuales según la etiqueta ambiental de la DGT. Comprueba si una ruta en coche entra en una zona restringida y muestra hasta dónde se puede llegar antes del límite. Las zonas se cargan en vivo desde los datos abiertos de Atlas ZBE.",
+      "description_en": "Interactive demo that combines several APIs and open data sources to interpret low emission zone rules and perform geospatial operations on routes and polygons entirely in the browser. It is not an official service or a navigation tool: its results are for guidance only and do not guarantee legal access to a zone.",
+      "description_es": "Demo interactiva que combina varias APIs y fuentes de datos abiertas para interpretar reglas de zonas de bajas emisiones y realizar operaciones geoespaciales con rutas y polígonos íntegramente en el navegador. No es un servicio oficial ni una herramienta de navegación: sus resultados son orientativos y no garantizan el acceso legal a una zona.",
       "technologies": ["TypeScript", "Vite", "Leaflet", "OSRM", "Nominatim", "OpenStreetMap"],
       "image": "/img/thumbs/zbe_spain.webp",
       "schema": {"applicationCategory": "TravelApplication"},
@@ -19,8 +19,8 @@
     {
       "name": "Spain Rail Live",
       "display_order": 2,
-      "description_en": "Live map of train positions published as open data by Renfe and FGC, with independent source polling, search, status and operator filters, postcode navigation and automatic updates.",
-      "description_es": "Mapa en vivo de las posiciones de tren publicadas como datos abiertos por Renfe y FGC, con consulta independiente de fuentes, búsqueda, filtros por estado y operador, navegación por código postal y actualizaciones automáticas.",
+      "description_en": "Technical demo that reads several Renfe and FGC APIs, validates and filters their heterogeneous data, removes duplicate trains, and then normalises, combines and enriches the records for display on an interactive map. It is not an official service: data may be incomplete or delayed and must not be used to plan journeys.",
+      "description_es": "Demo técnica que consulta varias APIs de Renfe y FGC, valida y filtra sus datos heterogéneos, elimina trenes duplicados y después normaliza, combina y enriquece los registros para mostrarlos en un mapa interactivo. No es un servicio oficial: los datos pueden ser incompletos o llegar con retraso y no deben utilizarse para planificar viajes.",
       "technologies": ["JavaScript", "Leaflet", "Open Data APIs", "Cloudflare Workers", "OpenStreetMap"],
       "image": "/img/thumbs/spain_rail_live.webp",
       "schema": {"applicationCategory": "WebApplication"},
