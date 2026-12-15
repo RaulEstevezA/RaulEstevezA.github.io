@@ -81,7 +81,6 @@ body {
 ===================================================== */
 
 .hero { margin-top: 2rem; }
-.home .hero { margin-top: 4rem; }
 
 h1 { font-size: 2.4rem; margin: 0 0 0.4rem; }
 h2 { font-size: 1.35rem; font-weight: 400; color: var(--muted); margin: 0 0 1rem; }
@@ -132,7 +131,6 @@ ul li {
 @media (max-width: 768px) {
   .container      { padding: 1rem; }
   .hero           { margin-top: 1rem; }
-  .home .hero     { margin-top: 2rem; }
   .window-content { padding: 1.5rem 1.25rem; }
 
   h1 { font-size: 1.75rem; }

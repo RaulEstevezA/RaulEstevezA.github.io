@@ -6,11 +6,12 @@
    PROFILE (photo + heading row)
 ===================================================== */
 
+.home .hero { margin-top: 0; }
+
 .profile {
-  display: flex;
-  align-items: center;
-  gap: 1.75rem;
-  margin-bottom: 0.25rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.6rem 1.75rem;
 }
 
 .profile-photo {
@@ -19,17 +20,27 @@
   border-radius: 50%;
   object-fit: cover;
   object-position: center top;
-  flex-shrink: 0;
+  grid-row: span 2;
+  align-self: center;
   border: 2px solid var(--border);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 
-.profile-text { flex: 1; min-width: 0; }
-.profile-text h1 { margin-bottom: 0.2rem; }
-.profile-text h2 { margin-bottom: 0.5rem; }
-.profile-text .stack { margin-top: 0; }
+.profile-text { align-self: end; }
+.profile-text h1 { line-height: 1.2; margin-bottom: 0.25rem; }
+.profile .role { margin: 0; font-size: 1.25rem; color: var(--muted); }
+.profile .stack { margin: 0; }
+.profile .stack span + span::before { content: "· "; }
 
-@media (max-width: 560px) {
-  .profile { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
-  .profile-photo { width: 88px; height: 88px; }
+@media (max-width: 600px) {
+  .profile { gap: 1rem; }
+  .profile-photo { grid-row: auto; width: 72px; height: 72px; }
+  .profile-text { align-self: center; }
+  .profile .role { font-size: 1rem; text-wrap: balance; }
+  .profile .stack { grid-column: 1 / -1; }
+}
+
+@media (max-width: 480px) {
+  .profile .stack span { display: block; }
+  .profile .stack span + span::before { content: none; }
 }
