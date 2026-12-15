@@ -1,8 +1,8 @@
 {
   "page_title": "Herramientas | Raúl Estévez",
-  "page_desc": "Herramientas online útiles desarrolladas por Raúl Estévez.",
+  "page_desc": "Herramientas de Raúl Estévez para limpiar datos, diseñar bases de datos y crear API REST en el navegador o en el escritorio.",
   "heading": "Herramientas",
-  "intro": "Herramientas prácticas que puedes utilizar directamente desde el navegador.",
+  "intro": "Limpia datos, diseña bases de datos y genera código para tus API REST. Todas las herramientas procesan tus datos en local, en el navegador o en la aplicación de escritorio. Este sitio no tiene una base de datos ni guarda tus archivos o tu código en sus servidores. Algunas herramientas pueden guardar proyectos en tu navegador. Con Api2Data, las peticiones se envían directamente a la API que elijas.",
   "empty": "No hay herramientas disponibles en este momento.",
   "open_tool": "Abrir herramienta",
   "view_code": "Ver código",

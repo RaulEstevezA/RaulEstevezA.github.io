@@ -548,7 +548,6 @@ def render_tool(tool: dict) -> str:
     return (
         '<article class="demo-card' + (" demo-card-featured" if tool.get("featured") else "") + '">'
         + image
-        + (bilingual("span", tool, "badge", ' class="project-badge"') if tool.get("badge_en") else "")
         + "<h3>" + esc(tool["name"]) + "</h3>"
         + bilingual("p", tool, "description")
         + '<div class="demo-card-actions tool-card-actions">'

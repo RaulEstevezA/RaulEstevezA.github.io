@@ -1,8 +1,8 @@
 {
   "page_title": "Tools | Raúl Estévez",
-  "page_desc": "Useful online tools developed by Raúl Estévez.",
+  "page_desc": "Browser and desktop tools by Raúl Estévez for cleaning data, designing databases and building REST APIs.",
   "heading": "Tools",
-  "intro": "Practical tools that you can use directly in your browser.",
+  "intro": "Clean data, design databases and generate code for your REST APIs. All tools process your data locally in your browser or on your desktop. This site has no database and does not store your files or code on its servers. Some tools can save projects in your browser. Api2Data sends requests directly to the API you choose.",
   "empty": "No tools are available right now.",
   "open_tool": "Open tool",
   "view_code": "View code",
