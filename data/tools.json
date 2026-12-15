@@ -183,6 +183,32 @@
           }
         }
       }
+    },
+    {
+      "name": "Controller2API",
+      "display_order": 8,
+      "badge_en": "Runs in your browser · Privacy first",
+      "badge_es": "Se ejecuta en el navegador · Privacidad",
+      "featured": false,
+      "description_en": "Create the REST API of the controllers a program already has, written by hand or by CRUD2Controller. Review the proposed endpoints, choose what the API may do and generate the HTTP layer in the framework of your language.",
+      "description_es": "Crea la API REST de los controladores que ya tiene un programa, escritos a mano o por CRUD2Controller. Revisa los endpoints propuestos, elige qué puede hacer la API y genera la capa HTTP en el framework de tu lenguaje.",
+      "image": "/tools/Controller2API/favicon.svg",
+      "tool_url": "/tools/Controller2API/",
+      "repository_url": "https://github.com/RaulEstevezA/Controller2API",
+      "download": {
+        "releases_url": "https://github.com/RaulEstevezA/Controller2API/releases/latest",
+        "assets": {
+          "macOS": { "arm64": "Controller2API-macOS.dmg" },
+          "Windows": {
+            "x64": "Controller2API-Windows.zip",
+            "arm64": "Controller2API-Windows-ARM64.zip"
+          },
+          "Linux": {
+            "x64": "Controller2API-Linux.tar.gz",
+            "arm64": "Controller2API-Linux-ARM64.tar.gz"
+          }
+        }
+      }
     }
   ]
 }
