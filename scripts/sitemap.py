@@ -29,7 +29,7 @@ PAGES = {
     "/experience.html": ["experience.html", "locales/en/experience.json", "data/experience.json"],
     "/projects.html": ["projects.html", "locales/en/projects.json", "data/bestProjects.json", "data/projects.json"],
     "/courses.html": ["courses.html", "locales/en/courses.json", "data/education.json", "data/certificates.json"],
-    "/lab/": ["lab/index.html", "locales/en/lab.json", "data/demos.json", "data/games.json"],
+    "/lab/": ["lab/index.html", "locales/en/lab.json", "data/demos.json", "data/games.json", "data/person.json"],
     "/tools/": ["tools/index.html", "locales/en/tools.json", "data/tools.json"],
     "/demos/": ["demos/index.html", "locales/en/demos.json", "data/demos.json"],
     "/games/": ["games/index.html", "locales/en/games.json", "data/games.json"],

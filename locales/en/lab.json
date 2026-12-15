@@ -1,8 +1,8 @@
 {
   "page_title": "Lab | Raúl Estévez",
-  "page_desc": "Explore interactive software demos and browser games built by Raúl Estévez.",
+  "page_desc": "Explore Raúl Estévez’s interactive demos, browser games and Computer Science Practice, a bilingual study site for Computer Engineering students.",
   "heading": "Lab",
-  "intro": "A space for interactive builds, technical experiments and projects you can explore directly in your browser.",
+  "intro": "Try a technical demo, play a browser game or study Computer Engineering with interactive exercises.",
   "demos_kicker_one": "{count} interactive project",
   "demos_kicker_other": "{count} interactive projects",
   "demos_heading": "Technical demos",
@@ -13,6 +13,6 @@
   "games_heading": "Games",
   "games_description": "Play a classic arcade project or learn SQL, REST APIs, and Git through interactive challenges.",
   "games_link": "Explore games →",
-  "organization_description": "A bilingual learning platform for computer science students, with course notes, summaries and interactive exercises organized by subject, including Logic and Engineering Mathematics.",
+  "organization_description": "Study Computer Engineering in Spanish or English with lessons, concept summaries, interactive exercises and practice exams based on Spanish university curricula.",
   "organization_link": "Visit website ↗"
 }

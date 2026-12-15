@@ -32,7 +32,7 @@ DATA_FILES = [
 ]
 
 PERSON_FIELDS = ["name", "title", "location", "website", "email", "github", "linkedin",
-                 "llms_intro", "summary", "focus", "knows_about", "skills", "languages"]
+                 "llms_intro", "summary", "focus", "knows_about", "skills", "languages", "educational_project"]
 
 
 def load_json(relative_path: str):
@@ -81,6 +81,9 @@ def validate_data() -> dict:
 def validate_published_entries(data: dict) -> None:
     """Every tool, demo (and its sitemap_pages) and game listed on the site must be deployed."""
     tools = [t for t in data["data/tools.json"]["tools"] if not t.get("hidden")]
+    tool_names = {t["name"] for t in data["data/tools.json"]["tools"]}
+    for step in data["data/tools.json"]["example_workflow"]:
+        check(step["tool"] in tool_names, f'Unknown tool in example workflow: {step["tool"]}')
     entries = (
         [(t["name"], t["tool_url"]) for t in tools]
         + [(d["name"], url) for d in data["data/demos.json"]["demos"]

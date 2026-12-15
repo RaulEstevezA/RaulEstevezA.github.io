@@ -15,6 +15,14 @@
   "email": "contact.raulesteveza@gmail.com",
   "github": "https://github.com/RaulEstevezA",
   "linkedin": "https://www.linkedin.com/in/raulesteveza/",
+  "educational_project": {
+    "name": "Computer Science Practice",
+    "url": "https://computer-science-practice.github.io/",
+    "role": "Creator and maintainer",
+    "languages": ["es", "en"],
+    "description": "Study materials for Computer Engineering students based on Spanish university curricula. Students can review lessons and concept summaries, work through interactive exercises and take practice exams on selected topics.",
+    "subjects": ["Logic", "Mathematics for Engineering", "Graphs and Complexity", "Business and Organisations"]
+  },
 
   "llms_intro": [
     "Software developer focused on backend systems, cross-platform applications, data tooling and applied AI. Based in Spain.",

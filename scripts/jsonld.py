@@ -282,6 +282,20 @@ def tool_item(tool: dict) -> dict:
 # One JSON-LD document per page
 # ---------------------------------------------------------------------------
 
+def educational_site() -> dict:
+    """External study site linked from the Lab."""
+    project = load("data/person.json")["educational_project"]
+    return {
+        "@type": "WebSite",
+        "name": project["name"],
+        "url": project["url"],
+        "description": project["description"],
+        "inLanguage": project["languages"],
+        "about": project["subjects"],
+        "creator": person_ref(),
+    }
+
+
 def page_documents() -> dict:
     """Map each site page to a function that builds its JSON-LD document.
 
@@ -322,6 +336,7 @@ def page_documents() -> dict:
             "name": f'{page_meta("lab/index.html")[0]} by Raúl Estévez',
             "url": BASE_URL + "/lab/",
             "description": page_meta("lab/index.html")[1],
+            "mentions": educational_site(),
             "author": person_ref(),
             "hasPart": [
                 {"@type": "CollectionPage", "name": page_meta(sub)[0], "url": BASE_URL + "/" + sub.replace("index.html", "")}

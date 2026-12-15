@@ -1,8 +1,8 @@
 {
   "page_title": "Lab | Raúl Estévez",
-  "page_desc": "Explora demos de software interactivas y juegos para navegador creados por Raúl Estévez.",
+  "page_desc": "Explora las demos y juegos de Raúl Estévez y descubre Computer Science Practice, su web bilingüe de apoyo al Grado en Ingeniería Informática.",
   "heading": "Lab",
-  "intro": "Un espacio para desarrollos interactivos, experimentos técnicos y proyectos que puedes explorar directamente en el navegador.",
+  "intro": "Prueba una demo técnica, juega en el navegador o repasa asignaturas de Ingeniería Informática con ejercicios interactivos.",
   "demos_kicker_one": "{count} proyecto interactivo",
   "demos_kicker_other": "{count} proyectos interactivos",
   "demos_heading": "Demos técnicas",
@@ -13,6 +13,6 @@
   "games_heading": "Juegos",
   "games_description": "Juega a un proyecto arcade clásico o aprende SQL, APIs REST y Git mediante retos interactivos.",
   "games_link": "Explorar juegos →",
-  "organization_description": "Plataforma educativa bilingüe para estudiantes de Ingeniería Informática. Reúne temarios, resúmenes y ejercicios interactivos organizados por asignatura, con materiales de Lógica y Matemáticas para la Ingeniería.",
+  "organization_description": "Repasa asignaturas de Ingeniería Informática en español o en inglés con temarios, fichas de conceptos, ejercicios interactivos y simulacros de examen basados en los planes de estudio de las universidades españolas.",
   "organization_link": "Visitar la web ↗"
 }

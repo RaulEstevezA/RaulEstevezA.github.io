@@ -1,4 +1,13 @@
 {
+  "overview_en": "These tools work independently or together. Developers can clean data, map fields between models and build a REST API from a sample JSON response. Files and code are processed locally in the browser or desktop app. The portfolio has no database for user content. Some tools save projects in browser storage. API requests go directly to the endpoint the user selects.",
+  "example_workflow": [
+    { "tool": "Api2Data", "step": "Send an HTTP request and inspect the JSON response." },
+    { "tool": "Api2Class", "step": "Turn the JSON response into typed models." },
+    { "tool": "Model2DB", "step": "Design a database schema from the models." },
+    { "tool": "DB2CRUD", "step": "Generate repositories and services from the database design." },
+    { "tool": "CRUD2Controller", "step": "Generate controllers from those services or repositories." },
+    { "tool": "Controller2API", "step": "Review the proposed endpoints and generate the HTTP layer for the REST API." }
+  ],
   "tools": [
     {
       "name": "Mapper",

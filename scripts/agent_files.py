@@ -76,6 +76,13 @@ def collect() -> dict:
     """
     person = load("data/person.json")
     certificates = load("data/certificates.json")
+    tool_data = load("data/tools.json")
+    tools = ordered([t for t in tool_data["tools"] if not t.get("hidden")])
+    visible_names = {t["name"] for t in tools}
+    workflow = tool_data["example_workflow"]
+    # Omit an incomplete example if a step uses an unpublished tool.
+    if any(step["tool"] not in visible_names for step in workflow):
+        workflow = []
     return {
         "person": person,
         "updated": last_updated(),
@@ -85,7 +92,11 @@ def collect() -> dict:
         "courses": certificates.get("courses") or [],
         "featured": ordered(load("data/bestProjects.json")["projects"]),
         "other": load("data/projects.json")["other"],
-        "tools": ordered([t for t in load("data/tools.json")["tools"] if not t.get("hidden")]),
+        "tools": tools,
+        "tool_suite": {
+            "overview": tool_data["overview_en"],
+            "example_workflow": workflow,
+        },
         "demos": ordered(load("data/demos.json")["demos"]),
         "games": ordered(load("data/games.json")["games"]),
     }
@@ -216,6 +227,8 @@ def build_profile(d: dict) -> dict:
             "providers": sorted({c["provider"] for c in d["programs"] + d["courses"]}),
             "url": person["website"] + "/courses.html",
         },
+        "educational_project": person["educational_project"],
+        "tool_suite": d["tool_suite"],
         "tools": [item(t, "tool_url") for t in d["tools"]],
         "demos": [item(x, "demo_url") for x in d["demos"]],
         "games": [item(g, "game_url") for g in d["games"]],
@@ -257,7 +270,8 @@ def build_llms(d: dict) -> str:
     add(f'- Interactive demos: {len(d["demos"])} ({join_names([x["name"] for x in d["demos"]])}) — {web}/demos/')
     add(f'- Browser tools: {len(d["tools"])} ({join_names([x["name"] for x in d["tools"]])}) — {web}/tools/')
     add(f'- Browser games: {len(d["games"])} ({join_names([x["name"] for x in d["games"]])}) — {web}/games/')
-    add(f"- Lab: technical demos and browser games — {web}/lab/")
+    education_project = person["educational_project"]
+    add(f'- Lab: technical demos, browser games and {education_project["name"]} — {web}/lab/')
     add(f"- Contact: email, GitHub and LinkedIn — {web}/contact/")
     add(f'- Professional certificates: {len(d["programs"])}; individual course certificates: {len(d["courses"])} — {web}/courses.html')
 
@@ -337,7 +351,17 @@ def build_llms(d: dict) -> str:
                 add(f"  {label}: {links[key]}")
 
     add("")
-    add("## Browser Tools")
+    add("## Browser and Desktop Tools")
+    add("")
+    add(d["tool_suite"]["overview"])
+    if d["tool_suite"]["example_workflow"]:
+        add("")
+        add("### Example workflow from JSON to a REST API")
+        add("")
+        for i, step in enumerate(d["tool_suite"]["example_workflow"], 1):
+            add(f'{i}. **{step["tool"]}** — {step["step"]}')
+    add("")
+    add("### Individual tools")
     for tool in d["tools"]:
         add("")
         add(f'- **{tool["name"]}** — {tool["description_en"]}')
@@ -347,6 +371,17 @@ def build_llms(d: dict) -> str:
         if (tool.get("download") or {}).get("releases_url"):
             add(f'  Desktop downloads: {tool["download"]["releases_url"]}')
 
+    add("")
+    add(f'## {education_project["name"]}')
+    add("")
+    add(f'{person["name"]} is the {education_project["role"].lower()} of [{education_project["name"]}]({education_project["url"]}).')
+    add("")
+    add(education_project["description"])
+    add("")
+    add(f'- Languages: {", ".join(education_project["languages"])}')
+    add("- Subjects:")
+    for subject in education_project["subjects"]:
+        add(f"  - {subject}")
     add("")
     add("## Interactive Demos")
     for demo in d["demos"]:
