@@ -194,6 +194,24 @@ def label(tag: str, page: str, key: str, attrs: str = "") -> str:
     return f'<{tag}{attrs} data-i18n="{page}.{key}">{esc(locale("en", page)[key])}</{tag}>'
 
 
+ACTION_PATHS = {
+    "demo": "M5 2.5 13 8 5 13.5Z",  # Video
+    "live_demo": "M7 3H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V9M9 2h5v5M14 2 7 9",
+    "document": "M9 1.5H3v13h10v-9zM9 1.5v4h4M6 8.5h4M6 11h3",
+    "download": "M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10",
+    "code": "M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5",
+}
+
+
+def action_icon(action: str) -> str:
+    """Use the same icon for an action wherever its button appears."""
+    return (
+        '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        f'<path d="{ACTION_PATHS[action]}"/></svg>'
+    )
+
+
 def download_link(page: str, key: str, releases_url: str, assets, attrs: str, icon: str = "") -> str:
     """Download button resolved per visitor by js/downloads.js.
 
@@ -222,7 +240,7 @@ def download_link(page: str, key: str, releases_url: str, assets, attrs: str, ic
 
 # Style of each featured-project link type; the label is projects.link_<type>.
 FEATURED_LINK_CLASSES = {
-    "github": "btn primary",
+    "github": "btn btn-code",
     "demo": "btn btn-demo",
     "live_demo": "btn btn-web",
     "web": "btn btn-web",
@@ -246,10 +264,12 @@ def render_featured_link(link: dict) -> str:
     link_type = link["type"] if link["type"] in FEATURED_LINK_CLASSES else "github"
     cls = ' class="' + FEATURED_LINK_CLASSES[link_type] + '"'
     if link_type == "download":
-        return download_link("projects", "link_download", link["url"], link.get("assets"), ' href="' + esc_attr(link["url"]) + '"' + cls)
+        return download_link("projects", "link_download", link["url"], link.get("assets"),
+                             ' href="' + esc_attr(link["url"]) + '"' + cls, action_icon("download"))
+    icon = {"github": "code", "web": "live_demo"}.get(link_type, link_type)
     return (
         '<a href="' + esc_attr(link["url"]) + '"' + cls + new_tab(link["type"]) + ">"
-        + label("span", "projects", "link_" + link_type) + "</a>"
+        + action_icon(icon) + label("span", "projects", "link_" + link_type) + "</a>"
     )
 
 
@@ -346,7 +366,9 @@ def render_job(job: dict) -> str:
     if job.get("demo_url"):
         demo = (
             '<div>'
-            + label("a", "experience", "live_demo", ' class="btn btn-web" href="' + esc_attr(job["demo_url"]) + '"')
+            + '<a class="btn btn-web" href="' + esc_attr(job["demo_url"]) + '">'
+            + action_icon("live_demo")
+            + label("span", "experience", "live_demo") + "</a>"
             + (bilingual("p", job, "demo_note", ' class="job-meta"') if job.get("demo_note_en") else "")
             + "</div>"
         )
@@ -355,8 +377,9 @@ def render_job(job: dict) -> str:
     if job.get("rec_letter"):
         letter = (
             '<div>'
-            + label("button", "experience", "rec_letter",
-                    ' type="button" class="btn primary letter-btn" data-url="' + esc_attr(job["rec_letter"]) + '"')
+            + '<button type="button" class="btn letter-btn" data-url="' + esc_attr(job["rec_letter"]) + '">'
+            + action_icon("document")
+            + label("span", "experience", "rec_letter") + "</button>"
             + label("p", "experience", "rec_letter_note", ' class="job-meta"')
             + "</div>"
         )
@@ -394,10 +417,8 @@ def render_education(item: dict) -> str:
     languages, which is all certs.js needs to open it in the dialog.
     """
     documents = "".join(
-        bilingual(
-            "button", doc, "label",
-            ' type="button" class="btn education-document-btn" data-url="' + esc_attr(doc["url"]) + '"',
-        )
+        '<button type="button" class="btn education-document-btn" data-url="' + esc_attr(doc["url"]) + '">'
+        + action_icon("document") + bilingual("span", doc, "label") + "</button>"
         for doc in item.get("documents") or []
     )
     # The institution name follows the logos, so the icons are decorative.
@@ -479,7 +500,8 @@ def render_demo(demo: dict) -> str:
         if demo.get("image") else ""
     )
     code = (
-        label("a", "demos", "view_code", ' class="btn" href="' + encode_uri(demo["repository_url"]) + '" target="_blank" rel="noopener"')
+        '<a class="btn btn-code" href="' + encode_uri(demo["repository_url"]) + '" target="_blank" rel="noopener">'
+        + action_icon("code") + label("span", "demos", "view_code") + "</a>"
         if demo.get("repository_url") else ""
     )
     return (
@@ -491,7 +513,8 @@ def render_demo(demo: dict) -> str:
         + bilingual("p", demo, "description")
         + '<div class="tech-tags">' + render_tag_list(demo["technologies"]) + "</div>"
         + '<div class="demo-card-actions">'
-        + label("a", "demos", "open_demo", ' class="btn btn-web" href="' + encode_uri(demo["demo_url"]) + '"')
+        + '<a class="btn btn-web" href="' + encode_uri(demo["demo_url"]) + '">'
+        + action_icon("live_demo") + label("span", "demos", "open_demo") + "</a>"
         + code
         + "</div>"
         + "</div>"
@@ -517,16 +540,11 @@ def render_game(game: dict) -> str:
         + bilingual("p", game, "description")
         + '<div class="tech-tags">' + render_tag_list(game.get("technologies")) + "</div>"
         + '<div class="demo-card-actions tool-card-actions">'
-        + label("a", "games", "play", ' class="btn btn-web" href="' + encode_uri(game["game_url"]) + '"')
+        + '<a class="btn btn-web" href="' + encode_uri(game["game_url"]) + '">'
+        + action_icon("live_demo") + label("span", "games", "play") + "</a>"
         + "</div>"
         + "</article>"
     )
-
-
-TOOL_ICONS = {
-    "download": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>',
-    "code": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg>',
-}
 
 
 def render_tool(tool: dict) -> str:
@@ -539,12 +557,12 @@ def render_tool(tool: dict) -> str:
     download_button = (
         download_link("tools", "download", download["releases_url"], download.get("assets"),
                       ' class="btn btn-download" href="' + encode_uri(download["releases_url"]) + '"',
-                      TOOL_ICONS["download"])
+                      action_icon("download"))
         if download.get("releases_url") else ""
     )
     code = (
         '<a class="btn btn-code" href="' + encode_uri(tool["repository_url"]) + '" target="_blank" rel="noopener">'
-        + TOOL_ICONS["code"] + label("span", "tools", "view_code") + "</a>"
+        + action_icon("code") + label("span", "tools", "view_code") + "</a>"
         if tool.get("repository_url") else ""
     )
     return (
@@ -553,7 +571,8 @@ def render_tool(tool: dict) -> str:
         + "<h3>" + esc(tool["name"]) + "</h3>"
         + bilingual("p", tool, "description")
         + '<div class="demo-card-actions tool-card-actions">'
-        + label("a", "tools", "open_tool", ' class="btn btn-web" href="' + encode_uri(tool["tool_url"]) + '"')
+        + '<a class="btn btn-web" href="' + encode_uri(tool["tool_url"]) + '">'
+        + action_icon("live_demo") + label("span", "tools", "open_tool") + "</a>"
         + download_button + code
         + "</div>"
         + "</article>"

@@ -13,17 +13,6 @@
 .job-card ul  { padding-left: 1.25rem; margin: 0 0 0.85rem; }
 .job-card li  { line-height: 1.65; margin-bottom: 0.35rem; }
 .job-card li:last-child { margin-bottom: 0; }
-.job-card .letter-btn {
-  background: #1f6feb;
-  color: #ffffff;
-  border-color: #388bfd;
-  box-shadow: 0 0 0 1px rgba(88, 166, 255, 0.18);
-}
-
-.job-card .letter-btn:hover {
-  background: #388bfd;
-  border-color: #58a6ff;
-}
 
 .job-actions {
   display: grid;
@@ -33,5 +22,9 @@
 }
 
 .job-actions .btn { margin: 0 0 0.45rem; }
+
+@media (max-width: 600px) {
+  .job-actions .btn { width: 100%; }
+}
 .job-actions .job-meta { margin-bottom: 0 !important; }
 .job-card .certs-details ul { margin: 0.75rem 1.25rem 1.25rem; }

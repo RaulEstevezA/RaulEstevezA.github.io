@@ -5,7 +5,7 @@
  * The cards themselves (education, certificate programs, course list) are
  * rendered only by scripts/build_content.py, in both languages; js/i18n.js
  * swaps their texts. Each document button carries what the dialog needs:
- * data-url (the PDF) and data-en / data-es (its label in each language).
+ * data-url (the PDF) and a span with data-en / data-es for the label.
  */
 (function () {
   'use strict';
@@ -32,7 +32,8 @@
    * @param {string} lang Language code.
    */
   function updateEducationDialog(lang) {
-    var title = activeButton ? (activeButton.getAttribute('data-' + lang) || activeButton.dataset.en) : '';
+    var label = activeButton && activeButton.querySelector('[data-en]');
+    var title = label ? (label.dataset[lang] || label.dataset.en) : '';
     document.getElementById('education-dialog-title').textContent = title;
     document.getElementById('education-dialog-frame').title = title + ' PDF';
     document.getElementById('education-dialog-open').textContent = LABELS.open[lang] || LABELS.open.en;

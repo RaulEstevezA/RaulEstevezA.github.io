@@ -13,6 +13,11 @@
   --text:       #e6edf3;
   --muted:      #8b949e;
   --accent:     #58a6ff;
+  --action-code:     #58a6ff;
+  --action-video:    #ff7b72;
+  --action-web:      #3fb950;
+  --action-download: #bc8cff;
+  --action-document: #c9d1d9;
   --btn-bg:     #21262d;
   --btn-text:   #c9d1d9;
   --btn-border: #30363d;
