@@ -166,17 +166,22 @@
 
 .demo-card-row {
   display: grid;
-  grid-template-columns: minmax(240px, 36%) 1fr;
-  height: 320px;
+  grid-template-columns: minmax(240px, 34%) 1fr;
   padding: 0;
   overflow: hidden;
 }
 
+/* The whole screenshot is shown, landscape or portrait. It takes the height of
+   the texts beside it (height 0 + min-height 100%) instead of setting the card's. */
 .demo-card-row .demo-card-image {
   width: 100%;
-  height: 100%;
-  min-height: 0;
+  height: 0;
+  min-height: 100%;
   margin: 0;
+  padding: 0.75rem;
+  object-fit: contain;
+  object-position: center;
+  background: linear-gradient(135deg, #111820, #1a2740);
   border: 0;
   border-right: 1px solid var(--border);
   border-radius: 0;
@@ -186,29 +191,24 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
-  padding: 1.25rem 1.5rem;
+  padding: 1rem 1.25rem;
 }
 
-.demo-card-row .demo-card-content p {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+.demo-card-content h3 { margin-bottom: 0.25rem; }
+
+.demo-card-content p {
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
 }
 
-.demo-card-content .tech-tags { margin-top: auto; }
+.demo-card-content .tech-tags { margin: auto 0 0.75rem; }
 
 #tools-list .demo-card-image,
 #games-list .demo-card-image {
-  object-fit: contain;
-  padding: 3rem;
-  background: linear-gradient(135deg, #111820, #1a2740);
-}
-
-/* Tool icons are simple: a lower header than the games' keeps the cards short. */
-#tools-list .demo-card-image {
   height: 110px;
+  object-fit: contain;
   padding: 1rem;
+  background: linear-gradient(135deg, #111820, #1a2740);
 }
 
 #games-list .pixel-art-logo { image-rendering: pixelated; }
@@ -228,15 +228,7 @@
   #tools-list,
   #games-list { grid-template-columns: 1fr; }
 
-  .demo-card-row {
-    grid-template-columns: 1fr;
-    height: auto;
-  }
-
-  .demo-card-row .demo-card-content p {
-    display: block;
-    overflow: visible;
-  }
+  .demo-card-row { grid-template-columns: 1fr; }
 
   .demo-card-row .demo-card-image {
     height: 210px;

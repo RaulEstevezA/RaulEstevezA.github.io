@@ -16,7 +16,7 @@
       "description_en": "Learn SQL by solving database mysteries with interactive queries and progressively challenging cases. Everything runs locally in the browser, so you can investigate and practise without an account.",
       "description_es": "Aprende SQL resolviendo misterios de bases de datos con consultas interactivas y casos cada vez más desafiantes. Todo se ejecuta localmente en el navegador, para que puedas investigar y practicar sin necesidad de una cuenta.",
       "technologies": ["JavaScript", "SQL", "SQLite", "WebAssembly"],
-      "logo": "/games/SQL_Detective/sql-detective-logo.png",
+      "logo": "/img/thumbs/sql_detective_logo.webp",
       "game_url": "/games/SQL_Detective/",
       "repository_url": "https://github.com/RaulEstevezA/SQL_Detective",
       "display_order": 2
@@ -26,7 +26,7 @@
       "description_en": "Learn and practise REST APIs through 56 bilingual missions. Build, send, and debug realistic HTTP requests in a persistent browser-based sandbox, with progressive hints, XP, and achievements.",
       "description_es": "Aprende y practica APIs REST a través de 56 misiones bilingües. Construye, envía y depura peticiones HTTP realistas en un sandbox persistente en el navegador, con pistas progresivas, XP y logros.",
       "technologies": ["React", "TypeScript", "REST APIs", "Vite"],
-      "logo": "/games/API_Quest/api-quest-logo.png?v=20261030",
+      "logo": "/img/thumbs/api_quest_logo.webp",
       "game_url": "/games/API_Quest/",
       "repository_url": "https://github.com/RaulEstevezA/API_Quest",
       "display_order": 3
@@ -36,7 +36,7 @@
       "description_en": "Learn Git by surviving increasingly chaotic repositories. Practise essential commands through a story-driven terminal adventure with four chapters, progressive challenges, hints, and achievements.",
       "description_es": "Aprende Git sobreviviendo a repositorios cada vez más caóticos. Practica los comandos esenciales en una aventura narrativa de terminal con cuatro capítulos, retos progresivos, pistas y logros.",
       "technologies": ["React", "TypeScript", "Git", "Vite"],
-      "logo": "/games/Commit_Chaos/commit-chaos-logo.png",
+      "logo": "/img/thumbs/commit_chaos_logo.webp",
       "game_url": "/games/Commit_Chaos/",
       "repository_url": "https://github.com/RaulEstevezA/Commit_Chaos",
       "display_order": 4
