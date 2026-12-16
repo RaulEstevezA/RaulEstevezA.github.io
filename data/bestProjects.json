@@ -82,13 +82,13 @@
       "modal_contain": true,
       "modal_images": [
         "img/tools/datacleanr.png",
-        "img/tools/api2data.png",
-        "img/tools/api2class.png",
-        "img/tools/mapper.png",
-        "img/tools/model2db.png",
-        "img/tools/db2crud.png",
-        "img/tools/crud2controller.png",
-        "img/tools/controller2api.png"
+        "img/tools/api2data.webp",
+        "img/tools/api2class.webp",
+        "img/tools/mapper.webp",
+        "img/tools/model2db.webp",
+        "img/tools/db2crud.webp",
+        "img/tools/crud2controller.webp",
+        "img/tools/controller2api.webp"
       ]
     },
     {

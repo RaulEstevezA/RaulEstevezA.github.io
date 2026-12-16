@@ -25,8 +25,8 @@
         <h1 data-i18n="contact.heading">Let's talk</h1>
         <p class="intro" data-i18n="contact.intro">I'm open to professional opportunities, collaborations and conversations about software development.</p>
 
-        <a class="contact-primary" href="mailto:contact.raulesteveza@gmail.com">
-          <span class="contact-primary-content">
+        <div class="contact-primary">
+          <a class="contact-primary-content" href="mailto:contact.raulesteveza@gmail.com">
             <svg class="contact-primary-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M3.75 5.75h16.5a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5H3.75a1.5 1.5 0 0 1-1.5-1.5v-9.5a1.5 1.5 0 0 1 1.5-1.5Z" />
               <path d="m3 7 8.05 6.04a1.58 1.58 0 0 0 1.9 0L21 7" />
@@ -35,9 +35,13 @@
               <span class="contact-primary-label" data-i18n="contact.email_label">Email</span>
               <span class="contact-primary-address">contact.raulesteveza@gmail.com</span>
             </span>
-          </span>
-          <span class="contact-arrow" aria-hidden="true">→</span>
-        </a>
+          </a>
+          <!-- Shown by js/contact.js when the browser can copy -->
+          <button type="button" id="copy-email" class="btn btn-code" data-email="contact.raulesteveza@gmail.com" hidden>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5.5h7.5V14H6zM10.5 5.5V2H2.5v8.5H6" /></svg>
+            <span aria-live="polite"><span data-i18n="contact.copy">Copy</span><span data-i18n="contact.copied" hidden>Copied</span></span>
+          </button>
+        </div>
 
         <section aria-labelledby="profiles-heading">
           <h2 id="profiles-heading" data-i18n="contact.profiles_heading">Professional profiles</h2>
@@ -72,5 +76,6 @@
   </main>
 
   <script src="../js/i18n.js"></script>
+  <script src="../js/contact.js"></script>
 </body>
 </html>
