@@ -371,56 +371,6 @@
         { "type": "github", "url": "https://github.com/RaulEstevezA/final_project_cs50w" },
         { "type": "live_demo", "url": "/demos/Duckyware_Store/" }
       ]
-    },
-    {
-      "secondary": true,
-      "thumb":     "img/thumbs/online.webp",
-      "thumb_alt": "OnlineStore screenshot",
-
-      "title_en": "OnlineStore — Desktop Application (JavaFX)",
-      "title_es": "OnlineStore — Aplicación de Escritorio (JavaFX)",
-
-      "card_desc_en": "Java and JavaFX desktop application for managing customers, products, stock, and orders in an online store. It evolves from UML design to a graphical interface, using MVC architecture, MySQL persistence through JDBC and Hibernate/JPA, DAO/Factory patterns, and JUnit tests.",
-      "card_desc_es": "Aplicación de escritorio en Java y JavaFX para gestionar clientes, productos, stock y pedidos de una tienda online. Evoluciona desde diseño UML hasta interfaz gráfica, con arquitectura MVC, persistencia MySQL mediante JDBC y Hibernate/JPA, patrones DAO/Factory y pruebas JUnit.",
-
-      "card_tech": "Java, JavaFX, ORM, DAO, MVC",
-      "schema": {"applicationCategory": "DesktopApplication", "programmingLanguage": ["Java", "JavaFX", "MySQL", "Hibernate", "JPA", "JDBC", "JUnit"]},
-
-      "modal_desc_en": "Java desktop application that simulates the back-office flow of an online store. Developed iteratively from UML design to a JavaFX interface, it separates presentation, controllers, business logic, and persistence with MVC while supporting customer, product, stock, and order operations.",
-      "modal_desc_es": "Aplicación de escritorio en Java que simula el flujo de gestión interna de una tienda online. Desarrollada de forma iterativa desde el diseño UML hasta una interfaz JavaFX, separa presentación, controladores, lógica de negocio y persistencia mediante MVC, dando soporte a clientes, productos, stock y pedidos.",
-
-      "modal_features_en": [
-        "Customer management with creation, consultation, and classification",
-        "Product and stock management backed by MySQL",
-        "Order creation, consultation, and cancellation workflows",
-        "DAO and Factory patterns with JDBC persistence",
-        "Hibernate/JPA ORM layer preserving the MVC structure",
-        "SQL scripts with sample data and stored procedures for safe stock updates",
-        "JavaFX forms, tables, navigation, and validations with console-mode fallback",
-        "JUnit tests across the Java implementation phases"
-      ],
-      "modal_features_es": [
-        "Gestión de clientes con creación, consulta y clasificación",
-        "Gestión de productos y stock respaldada por MySQL",
-        "Flujos de creación, consulta y cancelación de pedidos",
-        "Patrones DAO y Factory con persistencia JDBC",
-        "Capa ORM con Hibernate/JPA manteniendo la estructura MVC",
-        "Scripts SQL con datos de prueba y procedimientos almacenados para actualizar stock de forma segura",
-        "Formularios, tablas, navegación y validaciones en JavaFX con modo consola alternativo",
-        "Pruebas JUnit a lo largo de las fases de implementación Java"
-      ],
-
-      "modal_tech":   "Java, JavaFX, MySQL, Hibernate, JPA, JDBC, JUnit",
-      "modal_images": [
-        "img/onlineStore/menu_principal.webp",
-        "img/onlineStore/anadir_articulo.webp",
-        "img/onlineStore/gestion_pedidos.webp",
-        "img/onlineStore/nuevo_pedido.webp",
-        "img/onlineStore/gestion_clientes.webp"
-      ],
-      "links": [
-        { "type": "github", "url": "https://github.com/RaulEstevezA/UOC_ojoaldato" }
-      ]
     }
   ]
 }

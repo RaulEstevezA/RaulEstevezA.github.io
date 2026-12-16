@@ -33,7 +33,9 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scrollbar-gutter: stable; }
+/* Always show the scrollbar, so short pages (home, contact) are laid out exactly
+   like long ones and the menu does not shift between pages in any browser. */
+html { overflow-y: scroll; }
 
 body {
   margin: 0;

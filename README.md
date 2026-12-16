@@ -26,7 +26,7 @@ It fills the pages as the deploy does, serves the repository and, when you stop 
 
 ## Project Curation Notes
 
-Featured projects prioritize larger, more independently scoped work: CS50 AI, DuckyWare and OnlineStore.
+Featured projects prioritize larger, more independently scoped work: Microvalencia ERP App, Developer Tools and Computer Science Practice.
 
 Secondary coursework projects remain listed for completeness. E-Plant is intentionally treated as a lower-priority IBM course exercise because it was completed from a provided starter base, although it includes a visual GitHub Pages demo and demonstrates a React/Redux plant store with product listings, categories and cart-flow state management.
 

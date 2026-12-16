@@ -24,8 +24,12 @@
 
 .project-card:last-child { border-bottom: none; }
 
-/* No dividing line between "Featured" and "Other" projects (base.css draws one between sections). */
-body[data-page="projects"] section + section { border-top: none; }
+/* Sections follow each other without base.css's dividing line or its spacing: the cards already have their own padding. */
+body[data-page="projects"] section + section {
+  margin-top: 1rem;
+  padding-top: 0;
+  border-top: none;
+}
 
 .project-thumb-wrap {
   grid-column: 1;

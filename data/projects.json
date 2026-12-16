@@ -9,6 +9,14 @@
 
   "other": [
     {
+      "name": "OnlineStore (JavaFX)",
+      "desc_en": "Java and JavaFX desktop application for managing an online store's customers, products, stock and orders, with MVC architecture, MySQL persistence through JDBC and Hibernate/JPA, and JUnit tests.",
+      "desc_es": "Aplicación de escritorio en Java y JavaFX para gestionar clientes, productos, stock y pedidos de una tienda online, con arquitectura MVC, persistencia MySQL mediante JDBC y Hibernate/JPA, y pruebas JUnit.",
+      "links": [
+        { "type": "github", "url": "https://github.com/RaulEstevezA/UOC_ojoaldato" }
+      ]
+    },
+    {
       "name": "Unity AR / VR",
       "desc_en": "Academic projects developed with Unity, focused on augmented and virtual reality experiences.",
       "desc_es": "Proyectos académicos desarrollados con Unity, enfocados en experiencias de realidad aumentada y virtual.",
