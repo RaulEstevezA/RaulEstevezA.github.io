@@ -611,9 +611,19 @@ def build_games() -> dict:
 
 
 def build_tools() -> dict:
-    """Generated blocks of tools/: the visible tool cards in display order, or the empty message."""
-    tools = by_display_order(visible(load_json("data/tools.json").get("tools") or []))
-    return {"tools-list": [render_tool(t) for t in tools], "tools-empty": empty_state("tools", tools)}
+    """Generated blocks of tools/: the example workflow (links to its visible tools, in order)
+    and the visible tool cards in display order, or the empty message."""
+    data = load_json("data/tools.json")
+    tools = by_display_order(visible(data.get("tools") or []))
+    urls = {t["name"]: t["tool_url"] for t in tools}
+    steps = [step["tool"] for step in data["example_workflow"] if step["tool"] in urls]
+    return {
+        "tools-workflow": [
+            f'<li><a href="{esc_attr(urls[name])}"{new_tab("live_demo")}>{esc(name)}</a></li>' for name in steps
+        ],
+        "tools-list": [render_tool(t) for t in tools],
+        "tools-empty": empty_state("tools", tools),
+    }
 
 
 def build_lab() -> dict:
