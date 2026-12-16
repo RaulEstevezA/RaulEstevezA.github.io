@@ -18,147 +18,81 @@
 
   "projects": [
     {
-      "display_order": 4,
-      "thumb":     "img/datacleanr/project-overview.png",
-      "thumb_alt": "DataCleanr file import and privacy-first interface",
-
-      "badge_en": "Personal project · Published tool",
-      "badge_es": "Proyecto personal · Herramienta publicada",
-      "badge_variant": "personal",
-
-      "title_en": "DataCleanr — Privacy-First Data Cleaning Tool",
-      "title_es": "DataCleanr — Herramienta Privada de Limpieza de Datos",
-
-      "card_desc_en": "Web and desktop application for cleaning, normalizing and deduplicating CSV, Excel, JSON and XML files. Processing runs locally, with every proposed change reviewable before export.",
-      "card_desc_es": "Aplicación web y de escritorio para limpiar, normalizar y eliminar duplicados en archivos CSV, Excel, JSON y XML. El procesamiento se ejecuta en local y cada cambio propuesto puede revisarse antes de exportar.",
-
-      "card_tech": "Python, React, TypeScript, CSV, Excel, JSON, XML",
-      "schema": {"applicationCategory": "UtilitiesApplication", "operatingSystem": ["Web", "Windows", "macOS", "Linux"], "programmingLanguage": ["Python", "React", "TypeScript"], "isAccessibleForFree": true, "license": "https://opensource.org/license/mit"},
-      "links": [
-        { "type": "github", "url": "https://github.com/RaulEstevezA/DataCleanr" },
-        { "type": "web", "url": "/tools/DataCleanr/" },
-        {
-          "type": "download",
-          "url": "https://github.com/RaulEstevezA/DataCleanr/releases/latest",
-          "assets": {
-            "macOS": { "arm64": "DataCleanr-macOS.dmg" },
-            "Windows": {
-              "x64": "DataCleanr-Windows.zip",
-              "arm64": "DataCleanr-Windows-ARM64.zip"
-            },
-            "Linux": {
-              "x64": "DataCleanr-Linux.tar.gz",
-              "arm64": "DataCleanr-Linux-ARM64.tar.gz"
-            }
-          }
-        }
-      ],
-
-      "modal_desc_en": "Privacy-first data cleaning application available in the browser and as a desktop download for Windows, macOS and Linux. It imports tabular data, proposes transformations without altering the original file, lets the user accept or reject changes, and exports a clean copy entirely on the device.",
-      "modal_desc_es": "Aplicación de limpieza de datos centrada en la privacidad, disponible en el navegador y como descarga de escritorio para Windows, macOS y Linux. Importa datos tabulares, propone transformaciones sin modificar el archivo original, permite aceptar o rechazar los cambios y exporta una copia limpia íntegramente en el dispositivo.",
-
-      "modal_features_en": [
-        "Local processing: files are read and transformed on the user's device without being uploaded to a server",
-        "Imports CSV, Excel (.xlsx), JSON and XML files with detected columns and spreadsheet selection",
-        "Side-by-side original → proposed review before applying each transformation",
-        "Whitespace and letter-case cleanup plus normalization of phone numbers, dates and monetary amounts",
-        "Detection and unification of differently written equivalent values",
-        "Exact and similarity-based duplicate detection with configurable comparison columns and optional row merging",
-        "Undo support and reusable cleaning profiles for repeatable workflows",
-        "Exports cleaned data to CSV, Excel, JSON or XML, including optional separation of complete and incomplete rows",
-        "Responsive bilingual interface in English and Spanish",
-        "Desktop releases for Windows, macOS and Linux in addition to the web application"
-      ],
-      "modal_features_es": [
-        "Procesamiento local: los archivos se leen y transforman en el dispositivo del usuario sin subirse a ningún servidor",
-        "Importación de archivos CSV, Excel (.xlsx), JSON y XML con detección de columnas y selección de hojas",
-        "Revisión lado a lado original → propuesto antes de aplicar cada transformación",
-        "Limpieza de espacios y mayúsculas/minúsculas, además de normalización de teléfonos, fechas e importes",
-        "Detección y unificación de valores equivalentes escritos de formas diferentes",
-        "Detección de duplicados exactos y por similitud, con columnas de comparación configurables y combinación opcional de filas",
-        "Función de deshacer y perfiles de limpieza reutilizables para procesos repetibles",
-        "Exportación de datos limpios a CSV, Excel, JSON o XML, con separación opcional de filas completas e incompletas",
-        "Interfaz responsive bilingüe en español e inglés",
-        "Versiones de escritorio para Windows, macOS y Linux además de la aplicación web"
-      ],
-
-      "modal_tech":   "Python, React, TypeScript, Local File Processing, CSV, XLSX, JSON, XML, Data Normalization, Fuzzy Matching",
-      "modal_images": [
-        "img/datacleanr/project-overview.png"
-      ]
-    },
-    {
-      "display_order": 5,
-      "thumb":     "img/api2class/project-overview.png",
-      "thumb_alt": "Api2Class interface with JSON input, editable detected structure and generated Kotlin code",
-
-      "badge_en": "Personal project · Published tool",
-      "badge_es": "Proyecto personal · Herramienta publicada",
-      "badge_variant": "personal",
-
-      "title_en": "Api2Class — JSON to Typed Models Generator",
-      "title_es": "Api2Class — Generador de Modelos Tipados desde JSON",
-
-      "card_desc_en": "Web and desktop tool that turns JSON API responses into typed models for 11 languages, JSON Schema and Smithy. The detected structure can be reviewed and edited before generating, and the JSON never leaves the device.",
-      "card_desc_es": "Herramienta web y de escritorio que convierte respuestas JSON de APIs en modelos tipados para 11 lenguajes, JSON Schema y Smithy. La estructura detectada puede revisarse y editarse antes de generar, y el JSON nunca sale del dispositivo.",
-
-      "card_tech": "TypeScript, React, Python, PySide6, JSON, Code Generation",
-      "schema": {"applicationCategory": "DeveloperApplication", "operatingSystem": ["Web", "Windows", "macOS", "Linux"], "programmingLanguage": ["TypeScript", "React", "Python", "PySide6"], "isAccessibleForFree": true, "license": "https://opensource.org/license/mit"},
-      "links": [
-        { "type": "github", "url": "https://github.com/RaulEstevezA/Api2Class" },
-        { "type": "web", "url": "/tools/Api2Class/" },
-        {
-          "type": "download",
-          "url": "https://github.com/RaulEstevezA/Api2Class/releases/latest",
-          "assets": {
-            "macOS": { "arm64": "Api2Class-macOS.dmg" },
-            "Windows": {
-              "x64": "Api2Class-Windows.zip",
-              "arm64": "Api2Class-Windows-ARM64.zip"
-            },
-            "Linux": {
-              "x64": "Api2Class-Linux.tar.gz",
-              "arm64": "Api2Class-Linux-ARM64.tar.gz"
-            }
-          }
-        }
-      ],
-
-      "modal_desc_en": "Client-side tool that generates classes and typed models from a real API response, available in the browser and as a desktop download for Windows, macOS and Linux. Between the JSON and the code there is an editable model that shows what was detected, so the generated code reflects the developer's decisions. The web (TypeScript) and desktop (Python) versions are written separately but share the same test cases and produce identical code.",
-      "modal_desc_es": "Herramienta que se ejecuta en el cliente y genera clases y modelos tipados a partir de una respuesta real de una API, disponible en el navegador y como descarga de escritorio para Windows, macOS y Linux. Entre el JSON y el código hay un modelo editable que muestra lo detectado, de modo que el código generado refleja las decisiones del desarrollador. Las versiones web (TypeScript) y de escritorio (Python) están escritas por separado, pero comparten los mismos casos de prueba y generan exactamente el mismo código.",
-
-      "modal_features_en": [
-        "Local processing: the JSON is analyzed and the code generated on the user's device, with no server and nothing stored",
-        "Strict JSON validation with line and column errors and hints for common copy mistakes",
-        "Detects types, dates, date-times, UUIDs, nested objects, arrays of objects, optional and nullable fields",
-        "Doubtful types are not guessed: mixed, null-only and empty values are flagged for review with per-type counts",
-        "Reuses one class for objects with the same fields and resolves repeated class names",
-        "Editable structure tree: include or exclude fields, rename properties and classes, change types, optional and nullable",
-        "Naming conventions per language with automatic key mapping and fixes for reserved words and invalid names",
-        "Generates Python, Java, TypeScript, C#, Kotlin, Dart, Swift, Go, PHP, Rust and Scala, plus JSON Schema and Smithy, with several styles and libraries per language",
-        "Copy, download as a file or as a .zip with one file per class, with a usage example for every language",
-        "Shared language-neutral test cases keep the web and desktop versions identical; generated code is checked with the real tools"
-      ],
-      "modal_features_es": [
-        "Procesamiento local: el JSON se analiza y el código se genera en el dispositivo del usuario, sin servidor y sin guardar nada",
-        "Validación estricta del JSON con errores por línea y columna y pistas para los fallos habituales al copiar",
-        "Detección de tipos, fechas, fechas con hora, UUID, objetos anidados, arrays de objetos y campos opcionales y nulables",
-        "Los tipos dudosos no se adivinan: valores mixtos, solo nulos o vacíos se marcan para revisar, con recuento por tipo",
-        "Reutiliza una misma clase para objetos con los mismos campos y resuelve nombres de clase repetidos",
-        "Árbol de estructura editable: incluir o excluir campos, renombrar propiedades y clases, cambiar tipos, opcionales y nulables",
-        "Convenciones de nombres por lenguaje con mapeo automático de claves y corrección de palabras reservadas y nombres no válidos",
-        "Genera Python, Java, TypeScript, C#, Kotlin, Dart, Swift, Go, PHP, Rust y Scala, además de JSON Schema y Smithy, con varios estilos y librerías por lenguaje",
-        "Copiar, descargar como archivo o como .zip con un archivo por clase, con ejemplo de uso para cada lenguaje",
-        "Casos de prueba compartidos mantienen idénticas las versiones web y de escritorio; el código generado se comprueba con las herramientas reales"
-      ],
-
-      "modal_tech":   "TypeScript, React, Vite, Python, PySide6, JSON, JSON Schema, Smithy, Code Generation, Static Analysis",
-      "modal_images": [
-        "img/api2class/project-overview.png"
-      ]
-    },
-    {
       "display_order": 3,
+      "thumb": "img/computer-science-practice/logo.svg",
+      "thumb_alt": "Computer Science Practice",
+      "title_en": "Computer Science Practice",
+      "title_es": "Computer Science Practice",
+      "card_desc_en": "Study notes, summaries and interactive exercises that complement university course materials. Available in Spanish and English, organised by subject.",
+      "card_desc_es": "Apuntes, resúmenes y ejercicios interactivos para complementar el material universitario. Disponible en español e inglés y organizado por asignaturas.",
+      "card_tech": "Astro, JavaScript, TypeScript, GitHub Actions",
+      "links": [
+        {"type": "web", "url": "https://computer-science-practice.github.io/"},
+        {"type": "github", "url": "https://github.com/computer-science-practice"}
+      ],
+      "modal_desc_en": "I share study notes and exercises as I study computer engineering. The project complements university materials with explanations, concept summaries and practice activities. Each subject has its own repository and shares the same website infrastructure.",
+      "modal_desc_es": "Comparto apuntes y ejercicios mientras estudio Ingeniería Informática. El proyecto complementa el material universitario con explicaciones, fichas de conceptos y actividades de práctica. Cada asignatura tiene su propio repositorio y comparte la infraestructura de la web.",
+      "modal_features_en": [
+        "Materials in Spanish and English for Logic, Mathematics for Engineering, Graphs and Complexity, and Business and Organisations.",
+        "Interactive exercises with hints and feedback, plus practice exams on selected topics.",
+        "Propositional formalisation exercises accept logically equivalent answers.",
+        "A shared toolkit provides navigation, content validation and exercise components."
+      ],
+      "modal_features_es": [
+        "Materiales en español e inglés de Lógica, Matemáticas para la Ingeniería, Grafos y Complejidad y Empresas y Organizaciones.",
+        "Ejercicios interactivos con pistas y corrección, además de exámenes de práctica sobre los temas elegidos.",
+        "Los ejercicios de formalización proposicional aceptan respuestas lógicamente equivalentes.",
+        "Un toolkit compartido proporciona navegación, validación de contenidos y componentes de ejercicios."
+      ],
+      "modal_tech": "Astro, JavaScript, TypeScript, YAML, GitHub Actions",
+      "modal_contain": true,
+      "modal_images": ["img/computer-science-practice/logo.svg"]
+    },
+    {
+      "display_order": 2,
+      "thumb": "img/tools/datacleanr.png",
+      "thumb_alt": "Developer Tools",
+      "badge_en": "Personal project · Tool suite",
+      "badge_es": "Proyecto personal · Suite de herramientas",
+      "badge_variant": "personal",
+      "title_en": "Developer Tools — Web and desktop applications",
+      "title_es": "Developer Tools — Aplicaciones web y de escritorio",
+      "card_desc_en": "A suite of tools for cleaning data, designing databases and generating code. Use them independently or combine them to build a REST API from a JSON response.",
+      "card_desc_es": "Herramientas para limpiar datos, diseñar bases de datos y generar código. Se pueden usar por separado o combinar para crear una API REST a partir de una respuesta JSON.",
+      "card_tech": "Python, TypeScript, React, SQL, REST API",
+      "schema": {"applicationCategory": "DeveloperApplication", "operatingSystem": ["Web", "Windows", "macOS", "Linux"]},
+      "links": [
+        { "type": "web", "url": "/tools/", "label_key": "link_tools" }
+      ],
+      "modal_desc_en": "I built these tools to automate tasks I often repeat when developing applications. Each runs locally in the browser or on the desktop. Api2Data sends requests directly to the API you choose.",
+      "modal_desc_es": "Desarrollé estas herramientas para automatizar tareas que repito al crear aplicaciones. Cada una se ejecuta en local, en el navegador o en el escritorio. Api2Data envía las peticiones directamente a la API que elijas.",
+      "modal_features_en": [
+        "DataCleanr cleans and deduplicates files. Mapper matches fields between data models.",
+        "Api2Data inspects API responses and Api2Class turns JSON into typed models.",
+        "Model2DB designs the database schema and DB2CRUD generates repositories and services.",
+        "CRUD2Controller generates controllers. Controller2API lets you review the endpoints before generating the HTTP layer."
+      ],
+      "modal_features_es": [
+        "DataCleanr limpia archivos y elimina duplicados. Mapper relaciona campos entre modelos de datos.",
+        "Api2Data permite inspeccionar respuestas de una API y Api2Class convierte el JSON en modelos tipados.",
+        "Model2DB diseña el esquema de la base de datos y DB2CRUD genera repositorios y servicios.",
+        "CRUD2Controller genera los controladores. Controller2API permite revisar los endpoints antes de generar la capa HTTP."
+      ],
+      "modal_tech": "Python, TypeScript, React, PySide6, SQL, JSON, REST API",
+      "modal_contain": true,
+      "modal_images": [
+        "img/tools/datacleanr.png",
+        "img/tools/api2data.png",
+        "img/tools/api2class.png",
+        "img/tools/mapper.png",
+        "img/tools/model2db.png",
+        "img/tools/db2crud.png",
+        "img/tools/crud2controller.png",
+        "img/tools/controller2api.png"
+      ]
+    },
+    {
+      "display_order": 1,
       "thumb":     "img/erp_flutter/main.png",
       "thumb_alt": "ERP Flutter demo home screen",
 
@@ -222,7 +156,8 @@
       ]
     },
     {
-      "display_order": 2,
+      "display_order": 5,
+      "secondary": true,
       "thumb":     "img/thumbs/cinema_app.webp",
       "thumb_alt": "Cinema App screenshot",
 
@@ -282,7 +217,8 @@
       ]
     },
     {
-      "display_order": 1,
+      "display_order": 4,
+      "secondary": true,
       "thumb":     "img/thumbs/flutter_shop_admin.webp",
       "thumb_alt": "Flutter Shop Admin product catalog screenshot",
 
@@ -339,6 +275,7 @@
       ]
     },
     {
+      "secondary": true,
       "thumb":     "img/thumbs/cs50a1.webp",
       "thumb_alt": "CS50 AI project screenshot",
 
@@ -387,6 +324,7 @@
       ]
     },
     {
+      "secondary": true,
       "thumb":     "img/thumbs/duckware.webp",
       "thumb_alt": "DuckyWare screenshot",
 
@@ -435,6 +373,7 @@
       ]
     },
     {
+      "secondary": true,
       "thumb":     "img/thumbs/online.webp",
       "thumb_alt": "OnlineStore screenshot",
 

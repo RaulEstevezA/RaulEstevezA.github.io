@@ -269,7 +269,7 @@ def render_featured_link(link: dict) -> str:
     icon = {"github": "code", "web": "live_demo"}.get(link_type, link_type)
     return (
         '<a href="' + esc_attr(link["url"]) + '"' + cls + new_tab(link["type"]) + ">"
-        + action_icon(icon) + label("span", "projects", "link_" + link_type) + "</a>"
+        + action_icon(icon) + label("span", "projects", link.get("label_key", "link_" + link_type)) + "</a>"
     )
 
 
@@ -298,6 +298,7 @@ def render_featured_project(project: dict) -> str:
         + ' data-features-es="' + esc_attr("|".join(project["modal_features_es"])) + '"'
         + ' data-tech="' + esc_attr(project["modal_tech"]) + '"'
         + ' data-images="' + esc_attr("|".join(project["modal_images"])) + '"'
+        + (' data-contain="true"' if project.get("modal_contain") else "")
         + (' data-portrait="true"' if project.get("portrait") else "") + ">"
         + '<img src="' + esc_attr(project["thumb"]) + '"'
         + ' alt="' + esc_attr(project["thumb_alt"]) + '"'
@@ -337,7 +338,8 @@ def build_projects() -> dict:
     featured = by_display_order(load_json("data/bestProjects.json")["projects"])
     other = load_json("data/projects.json")["other"]
     return {
-        "projects-featured": [render_featured_project(p) for p in featured],
+        "projects-featured": [render_featured_project(p) for p in featured if not p.get("secondary")],
+        "projects-secondary": [render_featured_project(p) for p in featured if p.get("secondary")],
         "projects-other-list": [render_other_project(p) for p in other],
         "projects-other-count": str(len(other)),
     }

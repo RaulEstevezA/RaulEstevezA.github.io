@@ -169,6 +169,7 @@
 
       // Vertical screenshots (mobile apps) use a different image layout.
       var modalImg = document.getElementById('proj-modal-img');
+      modalImg.classList.toggle('contain', !!wrap.dataset.contain);
       if (wrap.dataset.portrait) {
         modalImg.classList.add('portrait');
       } else {

@@ -5,12 +5,14 @@
   "page_desc":  "Selection of academic and personal software development projects by Raúl Estévez.",
 
   "heading":          "Projects",
-  "intro":            "Selection of academic and personal projects focused on backend development, software engineering and applied artificial intelligence.",
+  "intro": "Applications and projects I have worked on independently, during my studies and during my internship.",
+  "secondary_heading": "More projects",
   "featured_heading": "Featured Projects",
   "other_heading":    "Other Academic & Technical Projects",
 
   "other_toggle": "Show all projects",
   "link_github": "View on GitHub",
+  "link_tools": "Explore tools",
   "link_demo": "Watch demo",
   "link_live_demo": "Open demo",
   "link_web": "View website",

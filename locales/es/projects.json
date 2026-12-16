@@ -5,12 +5,14 @@
   "page_desc":  "Selección de proyectos académicos y personales de Raúl Estévez.",
 
   "heading":          "Proyectos",
-  "intro":            "Selección de proyectos académicos y personales enfocados en desarrollo backend, ingeniería de software e inteligencia artificial aplicada.",
+  "intro": "Aplicaciones y proyectos en los que he trabajado, tanto por cuenta propia como durante mi formación y mis prácticas.",
+  "secondary_heading": "Más proyectos",
   "featured_heading": "Proyectos Destacados",
   "other_heading":    "Otros Proyectos Académicos y Técnicos",
 
   "other_toggle": "Ver todos los proyectos",
   "link_github": "Ver en GitHub",
+  "link_tools": "Explorar herramientas",
   "link_demo": "Ver demo",
   "link_live_demo": "Abrir demo",
   "link_web": "Ver web",
