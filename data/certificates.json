@@ -1,10 +1,11 @@
 {
-  "_note": "Certificate data for courses.html. 'programs' = professional program cards (top grid). 'courses' = individual course list (collapsible). Both sections are rendered automatically — the count updates on its own.",
+  "_note": "Certificate data for courses.html. 'programs' = professional program cards (top grid). 'courses' = individual course list (collapsible). Both sections are rendered automatically — the count updates on its own. They are shown from newest to oldest by 'year'; within a year, the last one added goes first.",
   "_fields": {
     "name":     "Certificate or course name",
     "provider": "Issuing organization (HarvardX, IBM, UC3Mx, UAMx, UPValenciaX…)",
     "year":     "Year of completion (integer)",
-    "certs":    "Array of badge objects. Each needs 'label' (EDX | CS50 | Credly | Udemy) and 'url' (direct certificate link)"
+    "certs":    "Array of badge objects. Each needs 'label' (EDX | CS50 | Credly | Udemy) and 'url' (direct certificate link)",
+    "record_url": "Optional, only in 'programs': public link to the program record (its courses and grades). Missing or empty: the link is not shown"
   },
   "_generated": "Nothing else to update: the pages, their JSON-LD, profile.json and llms.txt are generated from this file on deploy (scripts/build_content.py).",
   "_example_cert": { "label": "EDX", "url": "https://courses.edx.org/certificates/..." },
@@ -16,7 +17,8 @@
       "year":     2023,
       "certs": [
         { "label": "EDX", "url": "https://credentials.edx.org/credentials/876ce52293e24b589e48c66dfe60948e/" }
-      ]
+      ],
+      "record_url": "https://credentials.edx.org/records/programs/shared/0e6c0dfa686d4e7b9bed8ff31adf0a96"
     },
     {
       "name":     "CS50's AP® Computer Science Principles",
@@ -24,7 +26,8 @@
       "year":     2023,
       "certs": [
         { "label": "EDX", "url": "https://credentials.edx.org/credentials/91fe8349677a45198cdbb41526bee134/" }
-      ]
+      ],
+      "record_url": "https://credentials.edx.org/records/programs/shared/293fff2694564b779507165f466ffde0"
     },
     {
       "name":     "Computer Science for Python Programming",
@@ -32,7 +35,8 @@
       "year":     2023,
       "certs": [
         { "label": "EDX", "url": "https://credentials.edx.org/credentials/b5eae31001394feeb4d27ec41067b491/" }
-      ]
+      ],
+      "record_url": "https://credentials.edx.org/records/programs/shared/211c22047ede4fdc858d7fcf856a8244"
     },
     {
       "name":     "Learning Python for Data Science",
@@ -40,7 +44,8 @@
       "year":     2024,
       "certs": [
         { "label": "EDX", "url": "https://credentials.edx.org/credentials/260d5100225b419e883903061d2124c6/" }
-      ]
+      ],
+      "record_url": "https://credentials.edx.org/records/programs/shared/8f4a8bf20ed34a7fbc6ee9c213f9dc27"
     },
     {
       "name":     "Computer Science for Web Programming",
@@ -48,7 +53,8 @@
       "year":     2024,
       "certs": [
         { "label": "EDX", "url": "https://credentials.edx.org/credentials/824d44492b19480eb74d9cdf84a9e9d8/" }
-      ]
+      ],
+      "record_url": "https://credentials.edx.org/records/programs/shared/c4ef42c146f34049a985660916a57163"
     },
     {
       "name":     "Introducción a la programación en Java",
@@ -56,7 +62,8 @@
       "year":     2025,
       "certs": [
         { "label": "EDX", "url": "https://credentials.edx.org/credentials/22805cb124b24600b9a7b2688358dc27/" }
-      ]
+      ],
+      "record_url": "https://credentials.edx.org/records/programs/shared/9d6f09230a6c4f4db6979ad2abfdc7a0"
     },
     {
       "name":     "Computer Science for Artificial Intelligence",
@@ -64,7 +71,8 @@
       "year":     2026,
       "certs": [
         { "label": "EDX", "url": "https://credentials.edx.org/credentials/cd48ab44ee304bfc8a06f63d3c9365b4/" }
-      ]
+      ],
+      "record_url": "https://credentials.edx.org/records/programs/shared/2585c55998ce400e8f1cc49ef4737d12"
     },
     {
       "name":     "Full Stack Application Development",
@@ -72,7 +80,8 @@
       "year":     2026,
       "certs": [
         { "label": "EDX", "url": "https://credentials.edx.org/credentials/ba62e281ff11468eb2ebd1350f903ef5/" }
-      ]
+      ],
+      "record_url": "https://credentials.edx.org/records/programs/shared/b0f96dda42e5435a9a402e9100c5c13c/"
     }
   ],
 

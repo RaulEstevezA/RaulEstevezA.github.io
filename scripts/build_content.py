@@ -434,12 +434,10 @@ def render_education(item: dict) -> str:
         + '<p class="edu-institution">'
         + ('<span class="edu-logos">' + logos + "</span>" if logos else "")
         + "<span>" + esc(item["institution"]) + "</span>"
+        + bilingual("span", item, "period", ' class="edu-detail"')
+        + bilingual("span", item, "grade", ' class="edu-detail edu-grade"')
         + "</p>"
-        + bilingual("p", item, "period")
-        + '<div class="edu-footer">'
-        + "<p>" + bilingual("em", item, "grade") + "</p>"
         + ('<div class="edu-documents">' + documents + "</div>" if documents else "")
-        + "</div>"
         + "</article>"
     )
 
@@ -454,7 +452,21 @@ def cert_badges(certs: list[dict]) -> str:
 
 
 def render_program(program: dict) -> str:
-    """Render one professional certificate program card (shown in English in both languages)."""
+    """Render one professional certificate program card (its name is the same in both languages).
+
+    A single certificate gets a text link; several, one badge each. record_url
+    adds the link to the program record, if it has one.
+    """
+    certs = program["certs"]
+
+    def link(url: str, key: str, css_class: str, platform: str = "") -> str:
+        texts = {lang: locale(lang, "courses")[key].replace("{platform}", platform) for lang in LANGS}
+        return tr("a", texts, f' class="{css_class}" href="{esc_attr(url)}" target="_blank" rel="noopener"')
+
+    def certificate_link(cert: dict) -> str:
+        platform = "edX" if cert["label"] == "EDX" else cert["label"]
+        return link(cert["url"], "view_cert", "cert-card-main", platform)
+
     return (
         '<div class="cert-card">'
         + '<div class="cert-card-meta">'
@@ -462,7 +474,10 @@ def render_program(program: dict) -> str:
         + '<span class="cert-year">' + esc(program["year"]) + "</span>"
         + "</div>"
         + '<p class="cert-name">' + esc(program["name"]) + "</p>"
-        + '<div class="cert-badges">' + cert_badges(program["certs"]) + "</div>"
+        + '<div class="cert-card-links">'
+        + (certificate_link(certs[0]) if len(certs) == 1 else cert_badges(certs))
+        + (link(program["record_url"], "view_record", "cert-card-record") if program.get("record_url") else "")
+        + "</div>"
         + "</div>"
     )
 
@@ -478,6 +493,11 @@ def render_course(course: dict) -> str:
     )
 
 
+def newest_first(items: list[dict]) -> list[dict]:
+    """Sort by year, newest first; within a year, the last one in the data goes first."""
+    return sorted(reversed(items), key=lambda item: item["year"], reverse=True)
+
+
 def build_courses() -> dict:
     """Generated blocks of courses.html: education, certificate programs, course list and its count."""
     education = load_json("data/education.json")["education"]
@@ -485,8 +505,8 @@ def build_courses() -> dict:
     courses = certificates.get("courses") or []
     return {
         "education-list": [render_education(item) for item in education],
-        "certs-programs": [render_program(p) for p in certificates.get("programs") or []],
-        "certs-all-list": [render_course(c) for c in courses],
+        "certs-programs": [render_program(p) for p in newest_first(certificates.get("programs") or [])],
+        "certs-all-list": [render_course(c) for c in newest_first(courses)],
         "certs-all-count": str(len(courses)),
     }
 

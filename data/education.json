@@ -5,7 +5,7 @@
     "institution": "School or institution",
     "period_en/es": "Study period",
     "grade_en/es": "Final grade",
-    "logos": "Optional institution icons shown before the title, same height as the contact icons; any aspect ratio (paths under img/education/)",
+    "logos": "Optional institution icons shown before the institution, same height as the contact icons; any aspect ratio (paths under img/education/)",
     "documents": "Optional public documents. Each needs label_en/es and url"
   },
   "_generated": "Nothing else to update: the pages, their JSON-LD, profile.json and llms.txt are generated from this file on deploy (scripts/build_content.py).",
@@ -24,7 +24,7 @@
     {
       "title_en": "Higher Technician in Multiplatform Application Development (DAM)",
       "title_es": "Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)",
-      "institution": "Jesuites Educacio - UOC",
+      "institution": "Jesuïtes Educació - UOC",
       "period_en": "2024 – 2026",
       "period_es": "2024 – 2026",
       "grade_en": "GPA: 9.1 / 10",
