@@ -4,6 +4,7 @@
     "your_key": "Your translated string"
   },
 
+  "menu":           "Menu",
   "btn_home":       "Home",
   "btn_experience": "Experience",
   "btn_projects":   "Projects",

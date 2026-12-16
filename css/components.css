@@ -43,6 +43,86 @@
 
 .lang a:hover { color: var(--text); }
 
+body:not(.home) .hero {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.section-nav {
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--btn-text);
+}
+
+.menu-toggle { display: none; }
+
+#section-links {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+}
+
+#section-links > * {
+  flex: 1;
+  padding: 0.75rem 0.25rem;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+}
+
+#section-links a:hover { color: var(--text); background: var(--window-bg); }
+
+#section-links [aria-current] {
+  color: var(--accent);
+  box-shadow: inset 0 -2px var(--accent);
+}
+
+.section-nav :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  .section-nav { margin-bottom: 1rem; }
+
+  .menu-toggle:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.7rem 1rem;
+    background: var(--window-bg);
+    color: var(--text);
+    font: inherit;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .menu-toggle::after {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border: solid var(--accent);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+  .menu-toggle:not([hidden])[aria-expanded="false"] + #section-links { display: none; }
+
+  #section-links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    border: 0;
+  }
+
+  #section-links > * { background: var(--window-bg); border-radius: 8px; }
+  #section-links [aria-current] { box-shadow: inset 0 0 0 1px var(--accent); }
+}
+
 /* =====================================================
    ACTIONS / BUTTONS
 ===================================================== */
@@ -86,26 +166,6 @@
 }
 
 .btn.primary:hover { background: #79c0ff; border-color: #79c0ff; }
-
-/* Button of the section the page belongs to (aria-current, set by
-   scripts/build_content.py): outlined in the accent colour. Wins over .primary,
-   so the current section never looks like a call to action.
-   - aria-current="page": the section's own page; not clickable.
-   - aria-current="true": a page inside the section (Demos, Games in the Lab);
-     still a link back to the section. */
-.site-actions .btn[aria-current],
-.site-actions .btn.primary[aria-current] {
-  background: transparent;
-  color: var(--accent);
-  border-color: var(--accent);
-}
-
-.site-actions .btn[aria-current="true"]:hover { background: var(--btn-hover); }
-
-.site-actions .btn[aria-current="page"] {
-  pointer-events: none;
-  cursor: default;
-}
 
 .btn:focus-visible {
   outline: 2px solid var(--accent);

@@ -740,13 +740,12 @@ NAV_ITEMS = [
     ("contact", "contact/"),
 ]
 
-# The button highlighted as the main call to action.
+# The button highlighted on the home page.
 NAV_PRIMARY = "experience"
 
 # Section each page belongs to (Demos and Games belong to the Lab). Its button
 # is highlighted by css/components.css: not clickable on the section's own page
 # (aria-current="page"), still a link back on a page inside it (aria-current="true").
-# Every page shows all the buttons, so the row never changes.
 NAV_CURRENT = {
     "experience.html": "experience",
     "projects.html": "projects",
@@ -783,23 +782,37 @@ def render_footer(page: str) -> list[str]:
 
 
 def render_nav(page: str) -> list[str]:
-    """Row of section buttons, with the page's own section marked."""
+    """Home page buttons or the responsive menu above each section."""
     labels = locale("en", "common")
+    home = page == "index.html"
     current = NAV_CURRENT.get(page)
     links = []
     for key, target in NAV_ITEMS:
         is_current = key == current
         is_own_page = page in (target, target + "index.html")
-        href = "./" if page == target + "index.html" else page_root(page) + target
-        cls = "btn primary" if key == NAV_PRIMARY else "btn"
         # "page" on the section's own page (nothing to open); "true" on a page
         # inside it (Demos, Games in the Lab), where the button leads back to it.
         aria = f' aria-current="{"page" if is_own_page else "true"}"' if is_current else ""
+        tag = "span" if is_own_page else "a"
+        attrs = "" if is_own_page else f' href="{page_root(page) + target}"'
+        if home:
+            attrs += ' class="btn primary"' if key == NAV_PRIMARY else ' class="btn"'
         links.append(
-            f'  <a href="{href}" class="{cls}" data-i18n="common.btn_{key}"{aria}>'
-            + esc(labels["btn_" + key]) + "</a>"
+            f'  <{tag}{attrs} data-i18n="common.btn_{key}"{aria}>'
+            + esc(labels["btn_" + key]) + f"</{tag}>"
         )
-    return ['<div class="actions site-actions">', *links, "</div>"]
+    if home:
+        return ['<div class="actions site-actions">', *links, "</div>"]
+    return [
+        '<nav class="section-nav">',
+        "  " + tr("button", {lang: locale(lang, "common")["menu"] for lang in LANGS},
+                  ' type="button" class="menu-toggle" hidden aria-expanded="false" aria-controls="section-links"'),
+        '  <div id="section-links">',
+        *("  " + link for link in links),
+        '  </div>',
+        '</nav>',
+        f'<script src="{page_root(page)}js/navigation.js" defer></script>',
+    ]
 
 
 LAYOUT_BLOCKS = {
