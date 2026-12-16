@@ -339,26 +339,26 @@ def render_job(job: dict) -> str:
     if job.get("period_en"):
         meta_parts.append(bilingual("span", job, "period"))
     meta = '<p class="job-meta">' + " &middot; ".join(meta_parts) + "</p>" if meta_parts else ""
+    contributions = bilingual_list("li", job, "contributions")
     highlights = bilingual_list("li", job, "highlights")
 
     demo = ""
     if job.get("demo_url"):
         demo = (
-            '<div class="job-demo-callout">'
-            + "<div>" + label("strong", "experience", "live_demo")
-            + (bilingual("p", job, "demo_note") if job.get("demo_note_en") else "") + "</div>"
+            '<div>'
             + label("a", "experience", "live_demo", ' class="btn btn-web" href="' + esc_attr(job["demo_url"]) + '"')
+            + (bilingual("p", job, "demo_note", ' class="job-meta"') if job.get("demo_note_en") else "")
             + "</div>"
         )
 
     letter = ""
     if job.get("rec_letter"):
         letter = (
-            '<p class="job-letter">'
+            '<div>'
             + label("button", "experience", "rec_letter",
                     ' type="button" class="btn primary letter-btn" data-url="' + esc_attr(job["rec_letter"]) + '"')
-            + "</p>"
             + label("p", "experience", "rec_letter_note", ' class="job-meta"')
+            + "</div>"
         )
 
     return (
@@ -366,11 +366,13 @@ def render_job(job: dict) -> str:
         + bilingual("h3", job, "title")
         + meta
         + bilingual_list("p", job, "paragraphs")
-        + ("<ul>" + highlights + "</ul>" if highlights else "")
+        + ("<ul>" + contributions + "</ul>" if contributions else "")
         + "<p>" + label("strong", "experience", "tech_label") + " "
         + '<span class="tech-tags">' + render_tags(job.get("tech")) + "</span>"
         + "</p>"
-        + demo + letter
+        + ('<div class="job-actions">' + demo + letter + '</div>' if demo or letter else "")
+        + ('<details class="certs-details">' + label("summary", "experience", "details")
+           + '<ul>' + highlights + '</ul></details>' if highlights else "")
         + "</article>"
     )
 
@@ -740,9 +742,6 @@ NAV_ITEMS = [
     ("contact", "contact/"),
 ]
 
-# The button highlighted on the home page.
-NAV_PRIMARY = "experience"
-
 # Section each page belongs to (Demos and Games belong to the Lab). Its button
 # is highlighted by css/components.css: not clickable on the section's own page
 # (aria-current="page"), still a link back on a page inside it (aria-current="true").
@@ -782,9 +781,8 @@ def render_footer(page: str) -> list[str]:
 
 
 def render_nav(page: str) -> list[str]:
-    """Home page buttons or the responsive menu above each section."""
+    """Responsive menu above the main card on every page."""
     labels = locale("en", "common")
-    home = page == "index.html"
     current = NAV_CURRENT.get(page)
     links = []
     for key, target in NAV_ITEMS:
@@ -795,14 +793,10 @@ def render_nav(page: str) -> list[str]:
         aria = f' aria-current="{"page" if is_own_page else "true"}"' if is_current else ""
         tag = "span" if is_own_page else "a"
         attrs = "" if is_own_page else f' href="{page_root(page) + target}"'
-        if home:
-            attrs += ' class="btn primary"' if key == NAV_PRIMARY else ' class="btn"'
         links.append(
             f'  <{tag}{attrs} data-i18n="common.btn_{key}"{aria}>'
             + esc(labels["btn_" + key]) + f"</{tag}>"
         )
-    if home:
-        return ['<div class="actions site-actions">', *links, "</div>"]
     return [
         '<nav class="section-nav">',
         "  " + tr("button", {lang: locale(lang, "common")["menu"] for lang in LANGS},

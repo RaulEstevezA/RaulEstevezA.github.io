@@ -65,7 +65,7 @@ The `data/*.json` files are the single source of truth. The pages that list them
 The header (logo and language selector), the row of section buttons and the footer are the same on every page and are never written in the pages. Each page only has empty `header`, `nav` and `footer` generated blocks, filled on deploy:
 
 - Header and footer: `scripts/templates/header.html` and `scripts/templates/footer.html`. The footer email comes from `data/person.json`.
-- Navigation: `NAV_ITEMS` in `scripts/build_content.py` drives both the home buttons and the top menu on inner pages. `NAV_CURRENT` marks the active section. Its own page uses a non-clickable `aria-current="page"` label, while Demos and Games keep a link back to Lab with `aria-current="true"`. At widths up to 700px, `js/navigation.js` adds a menu toggle. Without JavaScript all links remain visible.
+- Navigation: `NAV_ITEMS` in `scripts/build_content.py` drives the shared top menu on every page. `NAV_CURRENT` marks the active section. Its own page uses a non-clickable `aria-current="page"` label, while Demos and Games keep a link back to Lab with `aria-current="true"`. At widths up to 700px, `js/navigation.js` adds a menu toggle. Without JavaScript all links remain visible.
 - English texts come from `locales/en/common.json` (`btn_*`, `contact_prompt`), so they always match the translations.
 - Cloudflare Web Analytics is part of `scripts/templates/head.html`.
 

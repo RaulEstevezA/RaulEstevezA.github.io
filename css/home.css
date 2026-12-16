@@ -2,11 +2,11 @@
  * Home page (index.html).
  */
 
+.home #section-links { border-bottom-color: transparent; }
+
 /* =====================================================
    PROFILE (photo + heading row)
 ===================================================== */
-
-.home .hero { margin-top: 0; }
 
 .profile {
   display: grid;

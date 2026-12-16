@@ -138,7 +138,7 @@ def build_profile(d: dict) -> dict:
             "hours": job.get("hours"),
             "stack": split_tags(job.get("tech")),
             "description": " ".join(job.get("paragraphs_en") or []),
-            "highlights": job.get("highlights_en") or [],
+            "highlights": (job.get("contributions_en") or []) + (job.get("highlights_en") or []),
             "demo": job.get("demo_url"),
             "demo_note": job.get("demo_note_en"),
         }
@@ -290,9 +290,10 @@ def build_llms(d: dict) -> str:
         add(f'- **Stack:** {job.get("tech", "")}')
         for paragraph in job.get("paragraphs_en") or []:
             add(f"- {paragraph}")
-        if job.get("highlights_en"):
+        highlights = (job.get("contributions_en") or []) + (job.get("highlights_en") or [])
+        if highlights:
             add("- **Highlights:**")
-            for highlight in job["highlights_en"]:
+            for highlight in highlights:
                 add(f"  - {highlight}")
         if job.get("demo_url"):
             note = f' ({job["demo_note_en"]})' if job.get("demo_note_en") else ""

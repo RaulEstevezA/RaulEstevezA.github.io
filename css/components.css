@@ -43,7 +43,7 @@
 
 .lang a:hover { color: var(--text); }
 
-body:not(.home) .hero {
+.container.hero {
   margin-top: 0;
   padding-top: 0;
 }
@@ -69,8 +69,6 @@ body:not(.home) .hero {
   text-decoration: none;
   color: inherit;
 }
-
-#section-links a:hover { color: var(--text); background: var(--window-bg); }
 
 #section-links [aria-current] {
   color: var(--accent);
@@ -127,22 +125,6 @@ body:not(.home) .hero {
    ACTIONS / BUTTONS
 ===================================================== */
 
-.actions { margin-top: 2rem; }
-
-.site-actions {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 0.45rem;
-}
-
-.site-actions .btn {
-  flex: 1 1 0;
-  margin: 0;
-  padding-inline: 0.5rem;
-  text-align: center;
-  white-space: nowrap;
-}
-
 .btn {
   display: inline-block;
   margin: 0 0.6rem 0.6rem 0;
@@ -158,6 +140,16 @@ body:not(.home) .hero {
 }
 
 .btn:hover { background: var(--btn-hover); border-color: var(--muted); }
+
+#section-links a {
+  font-size: 0.95rem;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+#section-links a:is(:hover, :focus-visible) {
+  color: var(--accent);
+  background-color: var(--tag-bg);
+}
 
 .btn.primary {
   background: var(--accent);
@@ -207,46 +199,6 @@ body:not(.home) .hero {
 .btn.btn-download:hover {
   background: rgba(163, 113, 247, 0.22);
   border-color: #d2a8ff;
-}
-
-/* =====================================================
-   SECTION BUTTONS ROW — MOBILE
-===================================================== */
-
-@media (max-width: 900px) {
-  .site-actions {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.5rem;
-  }
-
-  .site-actions .btn {
-    white-space: normal;
-  }
-}
-
-@media (max-width: 768px) {
-  .actions {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 0.5rem;
-  }
-
-  .actions .btn {
-    grid-column: span 2;
-    margin: 0;
-    padding-inline: 0.5rem;
-    text-align: center;
-  }
-
-  .actions .btn:nth-child(-n + 2) {
-    grid-column: span 3;
-  }
-
-  .site-actions .btn,
-  .site-actions .btn:nth-child(-n + 2) {
-    grid-column: span 3;
-  }
 }
 
 /* =====================================================
