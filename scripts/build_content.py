@@ -825,7 +825,9 @@ def render_header(page: str) -> list[str]:
 
 
 def render_footer(page: str) -> list[str]:
-    """Contact prompt and email shown below every page."""
+    """Contact prompt and email shown below every page but Contact, which already shows the email."""
+    if page == "contact/index.html":
+        return []
     email = load_json("data/person.json")["email"]
     prompt = locale("en", "common")["contact_prompt"]
     return render_template("footer.html", {"email": esc_attr(email), "contact_prompt": esc(prompt)})

@@ -16,7 +16,7 @@
   color: inherit;
   background: rgba(88, 166, 255, 0.08);
   border: 1px solid rgba(88, 166, 255, 0.45);
-  border-radius: 12px;
+  border-radius: 10px;
   text-decoration: none;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
@@ -85,18 +85,14 @@
 .contact-profile {
   padding: 1.25rem;
   color: inherit;
-  background: var(--btn-bg);
+  background: var(--page-bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   text-decoration: none;
-  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  transition: border-color 0.15s ease;
 }
 
-.contact-profile:hover {
-  transform: translateY(-2px);
-  background: var(--btn-hover);
-  border-color: var(--accent);
-}
+.contact-profile:hover { border-color: var(--accent); }
 
 .contact-profile h3 {
   display: flex;
