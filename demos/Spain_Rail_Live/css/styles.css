@@ -310,23 +310,84 @@ body {
   cursor: pointer;
 }
 .about__close:hover { color: var(--text); border-color: var(--muted); }
-.about__lead { margin: var(--space-16) 0 0; color: var(--muted); }
-.about__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.about__intro { margin: var(--space-16) 0 0; font-size: 1.0625rem; line-height: 1.5; }
+.about h4 { margin: 0; font-size: 1rem; line-height: 2.25rem; }
+.about__list { display: grid; gap: 8px; margin: 0 0 var(--space-16); padding-inline-start: 1.25rem; }
+.about__list li { color: var(--muted); line-height: 1.5; }
+.about__list li::marker { color: var(--accent); }
+
+/* Second layer: the technical write-up folded inside the same dialog. */
+.about__details { margin-top: var(--space-24); border-top: 1px solid var(--border); }
+.about__details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--space-12);
-  margin: 0;
-  padding: 0;
+  padding-top: var(--space-16);
+  color: var(--accent);
+  font-weight: 600;
   list-style: none;
+  cursor: pointer;
 }
-.about__grid li {
+.about__details summary::-webkit-details-marker { display: none; }
+.about__details summary:hover { filter: brightness(1.15); }
+.about__details summary svg { flex: none; inline-size: 1.1rem; block-size: 1.1rem; transition: transform 0.15s ease; }
+.about__details[open] summary svg { transform: rotate(180deg); }
+.about__summary-less,
+.about__details[open] .about__summary-more { display: none; }
+.about__details[open] .about__summary-less { display: inline; }
+@media (prefers-reduced-motion: reduce) {
+  .about__details summary svg { transition: none; }
+}
+
+/* Data flow: numbered steps joined by a line. */
+.about__steps { display: grid; margin: 0; padding: 0; list-style: none; }
+.about__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: var(--space-12);
+  padding-bottom: 20px;
+}
+.about__step:last-child { padding-bottom: 0; }
+.about__step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset-block: 2.25rem 0;
+  inset-inline-start: calc(1.125rem - 0.5px);
+  border-inline-start: 1px solid var(--border);
+}
+.about__step-number {
+  display: grid;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--page-bg);
+  color: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.about__tool { margin: 0; color: var(--accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8125rem; }
+.about__step p:not(.about__tool),
+.about__challenges p { margin: 6px 0 0; color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
+
+/* Challenges solved: cards with an accent edge. */
+.about__challenges { display: grid; gap: var(--space-12); margin: 0; padding: 0; list-style: none; }
+.about__challenges li {
   min-inline-size: 0;
   padding: var(--space-16);
   border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--accent);
   border-radius: var(--radius);
   background: var(--surface);
 }
-.about__grid p { margin: var(--space-4) 0 0; color: var(--muted); font-size: 0.875rem; }
+.about__challenges .about__code { margin-top: 8px; font-size: 0.8125rem; }
+.about__code a { color: var(--accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.about__more { margin: var(--space-24) 0 0; color: var(--muted); font-size: 0.875rem; }
+.about__more a { color: var(--accent); }
 .about__stack {
   display: flex;
   flex-wrap: wrap;
@@ -352,8 +413,7 @@ body {
   padding-top: var(--space-16);
   border-top: 1px solid var(--border);
 }
-.about__links { display: flex; flex-wrap: wrap; gap: var(--space-12); }
-.about__links a { color: var(--accent); font-size: 0.875rem; }
+.about__github { color: var(--accent); font-size: 0.875rem; }
 .about__start {
   min-block-size: 44px;
   padding: 8px var(--space-24);
@@ -715,7 +775,6 @@ button:disabled { color: var(--muted); }
   .home-lead { font-size: 1rem; }
   .home-cta__button { justify-content: center; inline-size: 100%; }
   .about__inner { padding: var(--space-16); }
-  .about__grid { grid-template-columns: minmax(0, 1fr); }
   .about__start { inline-size: 100%; }
   .about-trigger, .home-bar__link { padding-inline: 8px; }
 

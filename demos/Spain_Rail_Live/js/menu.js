@@ -83,7 +83,27 @@ for (const button of languageButtons) {
   });
 }
 
-// The project write-up opens on every arrival, but not when the visitor comes back from the map.
+// Session key that records that the project write-up has been shown. Every demo of the
+// portfolio shares the github.io origin, so the key carries the project name.
+const ABOUT_SEEN_KEY = 'spain-rail-live:about-seen';
+
+/**
+ * Tells whether the project write-up still has to open on its own in this tab, and marks it
+ * as shown. Coming back from the map, reloading or returning from another page of the
+ * portfolio does not open it again; the header button always does.
+ * @returns {boolean} true the first time in the tab's session, and whenever storage is blocked.
+ */
+function firstVisitInSession() {
+  try {
+    if (sessionStorage.getItem(ABOUT_SEEN_KEY)) return false;
+    sessionStorage.setItem(ABOUT_SEEN_KEY, '1');
+  } catch {
+    // Storage is blocked: showing it again is safer than never showing it.
+  }
+  return true;
+}
+
+// The project write-up opens on its own once per session and from the header button.
 const about = document.getElementById('about');
 document.getElementById('about-open').addEventListener('click', () => about.showModal());
 // A click on the backdrop lands on the dialog itself, since its content fills an inner wrapper.
@@ -91,11 +111,4 @@ about.addEventListener('click', (event) => {
   if (event.target === about) about.close();
 });
 
-let fromMap = false;
-try {
-  const referrer = new URL(document.referrer);
-  fromMap = referrer.origin === location.origin && referrer.pathname.endsWith('/map.html');
-} catch {
-  // No referrer: the visitor arrived directly.
-}
-if (!fromMap) about.showModal();
+if (firstVisitInSession()) about.showModal();

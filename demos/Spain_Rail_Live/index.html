@@ -63,13 +63,13 @@
       </section>
     </main>
 
-    <!-- Technical write-up for recruiters and developers; opened on arrival and from the header button. -->
+    <!-- Project write-up for recruiters and developers: a short first view and the full technical detail folded below. -->
     <dialog class="about" id="about" aria-labelledby="about-title">
       <div class="about__inner">
         <div class="about__header">
           <div>
             <p class="home-eyebrow" data-en="Portfolio · Technical demo">Portfolio · Demo técnica</p>
-            <h2 id="about-title" data-en="About this project">Sobre este proyecto</h2>
+            <h2 id="about-title">Spain Rail Live</h2>
           </div>
           <form method="dialog">
             <button type="submit" class="about__close">
@@ -80,61 +80,139 @@
           </form>
         </div>
 
-        <p class="about__lead" data-en="Spain Rail Live is a technical demo from my portfolio: a static web application that combines four public railway feeds with different formats, refresh rates and quirks, and shows them as one live map. Everything below runs without a framework, a build step or a dedicated server.">
-          Spain Rail Live es una demo técnica de mi portfolio: una aplicación web estática que combina cuatro fuentes
-          ferroviarias públicas, con formatos, ritmos de actualización y peculiaridades distintas, y las muestra como un
-          único mapa en vivo. Todo lo que se describe aquí funciona sin frameworks, sin compilación y sin servidor propio.
+        <p class="about__intro" data-en="See on a map where every Renfe and FGC train is right now, with its delay, route and next stops.">
+          Consulta en un mapa dónde está ahora mismo cada tren de Renfe y FGC, con su retraso, su recorrido y sus
+          próximas paradas.
         </p>
 
-        <h3 data-en="What it demonstrates">Qué demuestra</h3>
-        <ul class="about__grid">
-          <li>
-            <strong data-en="Heterogeneous API integration">Integración de APIs heterogéneas</strong>
-            <p data-en="Renfe GTFS-Realtime feeds (positions and trip updates for long distance and Cercanías) and the FGC REST API are validated and normalised into one common train model, then cross-referenced by trip ID to add delays.">Las fuentes GTFS-Realtime de Renfe (posiciones y retrasos de larga distancia y Cercanías) y la API REST de FGC se validan y normalizan a un modelo común de tren, y se cruzan por identificador de viaje para añadir los retrasos.</p>
-          </li>
-          <li>
-            <strong data-en="Data quality">Calidad del dato</strong>
-            <p data-en="Discards invalid coordinates, merges the same train published by two feeds less than 1 km apart, flags positions frozen for 5 minutes and corrects a one-hour timestamp offset found in Renfe's long-distance feed.">Descarta coordenadas inválidas, fusiona el mismo tren publicado por dos fuentes a menos de 1 km, marca posiciones congeladas durante 5 minutos y corrige un desfase horario de una hora detectado en la fuente de larga distancia de Renfe.</p>
-          </li>
-          <li>
-            <strong data-en="Serverless proxy">Proxy serverless</strong>
-            <p data-en="A Cloudflare Worker solves Renfe's CORS restriction: it checks the origin, applies timeouts, validates the GTFS structure and keeps a shared 15–20 s cache so visitors do not multiply requests to the provider.">Un Cloudflare Worker resuelve la restricción CORS de Renfe: comprueba el origen, aplica tiempos límite, valida la estructura GTFS y mantiene una caché compartida de 15–20 s para que los visitantes no multipliquen las peticiones al proveedor.</p>
-          </li>
-          <li>
-            <strong data-en="Resilient real-time polling">Consultas en tiempo real resilientes</strong>
-            <p data-en="Each source has its own interval, progressive retries, Retry-After support and cancellation. Polling pauses in the background or offline, and the map shows the freshness and lag of every feed.">Cada fuente tiene su propio intervalo, reintentos progresivos, soporte de Retry-After y cancelación. Las consultas se pausan en segundo plano o sin conexión, y el mapa muestra la frescura y el desfase de cada fuente.</p>
-          </li>
-          <li>
-            <strong data-en="Automated data pipeline">Pipeline de datos automatizado</strong>
-            <p data-en="A Python script turns Renfe's static GTFS timetables into compact JSON files loaded on demand. GitHub Actions regenerates them every week, commits only real changes and refuses suspiciously small outputs.">Un script en Python convierte los horarios GTFS estáticos de Renfe en JSON compactos que se cargan bajo demanda. GitHub Actions los regenera cada semana, solo hace commit si hay cambios reales y rechaza salidas sospechosamente pequeñas.</p>
-          </li>
-          <li>
-            <strong data-en="Framework-free front end">Frontend sin frameworks</strong>
-            <p data-en="Native ES modules and Leaflet with integrity hashes. Markers are reused and animated between positions, remote text is inserted with textContent, and the interface is accessible, bilingual, themeable and respects reduced motion.">Módulos ES nativos y Leaflet con hashes de integridad. Los marcadores se reutilizan y se animan entre posiciones, el texto remoto se inserta con textContent y la interfaz es accesible, bilingüe, con tema claro u oscuro y respeta la reducción de movimiento.</p>
-          </li>
+        <h3 data-en="What is behind it">Qué hay detrás</h3>
+        <ul class="about__list">
+          <li data-en="Detects and fixes errors in the official data, such as a one-hour offset in Renfe's long-distance feed.">Detecta y corrige errores en los datos oficiales, como un desfase de una hora en la fuente de larga distancia de Renfe.</li>
+          <li data-en="Combines five public Renfe and FGC data sources, each with its own format and refresh rate, into one live map.">Combina cinco fuentes de datos públicas de Renfe y FGC, cada una con su formato y su ritmo, en un único mapa en vivo.</li>
+          <li data-en="A proxy on Cloudflare makes Renfe's data reachable from the browser and shares one request among all visitors.">Un proxy en Cloudflare hace accesibles los datos de Renfe desde el navegador y reparte una misma consulta entre todos los visitantes.</li>
+          <li data-en="If one source stops responding, the other trains keep updating, and the timetables regenerate themselves every week.">Si una fuente deja de responder, el resto de trenes sigue actualizándose, y los horarios se regeneran solos cada semana.</li>
         </ul>
-
-        <h3 data-en="Stack">Tecnologías</h3>
         <ul class="about__stack">
-          <li>JavaScript (ES modules)</li>
-          <li>HTML</li>
-          <li>CSS</li>
+          <li>JavaScript</li>
           <li>Leaflet</li>
           <li>GTFS-Realtime</li>
-          <li>REST</li>
           <li>Cloudflare Workers</li>
-          <li>Python</li>
           <li>GitHub Actions</li>
-          <li>GitHub Pages</li>
         </ul>
 
+        <!-- Second layer: the full technical write-up, folded so the first view reads in seconds. -->
+        <details class="about__details">
+          <summary>
+            <span class="about__summary-more" data-en="See architecture and technical challenges">Ver arquitectura y retos técnicos</span>
+            <span class="about__summary-less" data-en="Hide architecture and technical challenges">Ocultar arquitectura y retos técnicos</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </summary>
+
+          <h3 data-en="How the data flows">Cómo fluyen los datos</h3>
+          <ol class="about__steps">
+            <li class="about__step">
+              <span class="about__step-number" aria-hidden="true">1</span>
+              <div>
+                <h4 data-en="Requests">Consulta</h4>
+                <p class="about__tool">Cloudflare Worker · API REST de FGC</p>
+                <p data-en="Each source has its own interval: 15 s for long distance, 20 s for Cercanías and 60 s for FGC. Renfe goes through a Worker that solves its CORS restriction, checks the origin, limits the wait and keeps a shared 15–20 s cache, so the load on Renfe does not grow with the number of visitors; FGC is requested directly.">Cada fuente tiene su propio intervalo: 15 s larga distancia, 20 s Cercanías y 60 s FGC. Renfe pasa por un Worker que resuelve su restricción CORS, comprueba el origen, limita la espera y mantiene una caché compartida de 15–20 s, así que la carga sobre Renfe no crece con el número de visitantes; FGC se consulta directamente.</p>
+              </div>
+            </li>
+            <li class="about__step">
+              <span class="about__step-number" aria-hidden="true">2</span>
+              <div>
+                <h4 data-en="Validation">Validación</h4>
+                <p class="about__tool" data-en="Runtime checks · no libraries">Comprobaciones en tiempo de ejecución · sin librerías</p>
+                <p data-en="If a response does not have the expected structure, only that source is marked as failed and retried. Records with no identifier or with invalid coordinates, including (0, 0), are discarded, and the source panel says how many.">Si una respuesta no tiene la estructura esperada, solo esa fuente se marca con error y se reintenta. Los registros sin identificador o con coordenadas inválidas, incluido (0, 0), se descartan, y el panel de la fuente indica cuántos.</p>
+              </div>
+            </li>
+            <li class="about__step">
+              <span class="about__step-number" aria-hidden="true">3</span>
+              <div>
+                <h4 data-en="Common train model">Modelo común de tren</h4>
+                <p class="about__tool">GTFS-Realtime · REST</p>
+                <p data-en="Renfe's four GTFS-Realtime feeds and the FGC API converge on one train model. Delays are cross-referenced by trip ID, and delays over 24 hours or not numeric are discarded.">Los cuatro feeds GTFS-Realtime de Renfe y la API de FGC convergen en un mismo modelo de tren. Los retrasos se cruzan por identificador de viaje, y se descartan los de más de 24 horas o no numéricos.</p>
+              </div>
+            </li>
+            <li class="about__step">
+              <span class="about__step-number" aria-hidden="true">4</span>
+              <div>
+                <h4 data-en="Timetables">Horarios</h4>
+                <p class="about__tool">Python · GTFS estático · GitHub Actions</p>
+                <p data-en="A Python script turns Renfe's static GTFS into compact JSON files. The map loads only the index, and each train's stops are fetched when it is opened, only for its Cercanías area.">Un script en Python convierte el GTFS estático de Renfe en JSON compactos. El mapa carga solo el índice, y las paradas de cada tren se piden al abrirlo, solo las de su núcleo de Cercanías.</p>
+              </div>
+            </li>
+            <li class="about__step">
+              <span class="about__step-number" aria-hidden="true">5</span>
+              <div>
+                <h4 data-en="Freshness">Frescura</h4>
+                <p class="about__tool">Retry-After · AbortController</p>
+                <p data-en="Requests pause in the background or offline, with progressive retries and cancellation. A train whose position does not change for 5 minutes outside a station is shown as possibly out of date.">Las consultas se pausan en segundo plano o sin conexión, con reintentos progresivos y cancelación. Un tren cuya posición no cambia en 5 minutos fuera de una estación se muestra como posiblemente desactualizado.</p>
+              </div>
+            </li>
+            <li class="about__step">
+              <span class="about__step-number" aria-hidden="true">6</span>
+              <div>
+                <h4 data-en="Result">Resultado</h4>
+                <p class="about__tool">Leaflet</p>
+                <p data-en="Markers are reused and animated between positions, respecting reduced motion. Text from outside is always inserted as text, never as HTML, to prevent XSS.">Los marcadores se reutilizan y se animan entre posiciones, respetando la reducción de movimiento. El texto que llega de fuera se inserta siempre como texto, nunca como HTML, para prevenir XSS.</p>
+              </div>
+            </li>
+          </ol>
+
+          <h3 data-en="Architecture">Arquitectura</h3>
+          <ul class="about__list">
+            <li data-en="Native ES modules with no build step, one file per responsibility: requests, normalisation, map and timetables.">Módulos ES nativos sin compilación, un archivo por responsabilidad: consultas, normalización, mapa y horarios.</li>
+            <li data-en="No framework on purpose: that way all of the project's own code is about 35 KB gzipped and the only dependency is Leaflet, loaded with Subresource Integrity (SRI).">Sin framework a propósito: así todo el código propio ocupa unos 35 KB comprimido y la única dependencia es Leaflet, cargada con Subresource Integrity (SRI).</li>
+            <li data-en="The serverless proxy only lets through GET and OPTIONS on four routes, from allowed origins, and validates the GTFS structure before caching it.">El proxy serverless solo admite GET y OPTIONS en cuatro rutas, desde orígenes permitidos, y valida la estructura GTFS antes de guardarla en caché.</li>
+          </ul>
+
+          <h3 data-en="Challenges solved">Retos resueltos</h3>
+          <ul class="about__challenges">
+            <li>
+              <strong data-en="Renfe's long-distance clock ran one hour behind">El reloj de larga distancia de Renfe iba una hora por detrás</strong>
+              <p data-en="The feed's timestamp was about 3,600 s behind the receipt time, although the positions were current: train 14016 was where its timetable said. The current Madrid offset is applied and the interface also shows the original value.">El timestamp del feed iba unos 3.600 s por detrás de la recepción, aunque las posiciones eran actuales: el tren 14016 estaba donde indicaba su horario. Se aplica el desfase de Madrid vigente y la interfaz muestra también el valor original.</p>
+              <p class="about__code"><span data-en="Code:">Código:</span> <a href="https://github.com/RaulEstevezA/spain_rail_live/blob/main/js/api.js" target="_blank" rel="noopener">api.js</a></p>
+            </li>
+            <li>
+              <strong data-en="The same train published by two feeds">El mismo tren publicado por dos fuentes</strong>
+              <p data-en="Both Renfe feeds can publish the same number. Less than 1 km apart, they are merged, keeping the Cercanías line and the long-distance trip; further apart, both are shown, because one of the two is wrong.">Las dos fuentes de Renfe pueden publicar el mismo número. A menos de 1 km se fusionan, conservando la línea de Cercanías y el viaje de larga distancia; más lejos se muestran ambos, porque uno de los dos está mal.</p>
+              <p class="about__code"><span data-en="Code:">Código:</span> <a href="https://github.com/RaulEstevezA/spain_rail_live/blob/main/js/app.js" target="_blank" rel="noopener">app.js</a></p>
+            </li>
+            <li>
+              <strong data-en="Timetables that survive an incomplete download">Horarios que resisten una descarga incompleta</strong>
+              <p data-en="The weekly workflow commits only when a train changes, not just the generation date, and fails without touching the published timetables if the output is much smaller than usual.">El workflow semanal solo hace commit cuando cambia algún tren, no solo la fecha de generación, y falla sin tocar los horarios publicados si la salida es mucho más pequeña de lo habitual.</p>
+              <p class="about__code"><span data-en="Code:">Código:</span> <a href="https://github.com/RaulEstevezA/spain_rail_live/blob/main/.github/workflows/update-timetables.yml" target="_blank" rel="noopener">update-timetables.yml</a></p>
+            </li>
+          </ul>
+
+          <h3 data-en="Known limitations">Limitaciones conocidas</h3>
+          <ul class="about__list">
+            <li data-en="Coverage is limited to the open feeds of Renfe and FGC, and their data may be incomplete or delayed.">La cobertura se limita a las fuentes abiertas de Renfe y FGC, y sus datos pueden llegar incompletos o con retraso.</li>
+            <li data-en="FGC publishes no time: freshness is judged by the position changes observed between requests.">FGC no publica hora: la frescura se juzga por los cambios de posición observados entre consultas.</li>
+            <li data-en="The long-distance time correction has only been verified in winter.">La corrección horaria de larga distancia solo se ha verificado en invierno.</li>
+            <li data-en="A change in Renfe's timetables can take up to seven days to show.">Un cambio de horarios de Renfe puede tardar hasta siete días en reflejarse.</li>
+          </ul>
+
+          <h3 data-en="Data sources">Fuentes de datos</h3>
+          <ul class="about__stack">
+            <li>Renfe Data</li>
+            <li>Dades Obertes FGC</li>
+            <li>OpenStreetMap</li>
+            <li>GeoNames</li>
+          </ul>
+
+          <p class="about__more">
+            <span data-en="Every detail, with figures and decisions, is in the">Todos los detalles, con cifras y decisiones, están en la</span>
+            <a href="https://github.com/RaulEstevezA/spain_rail_live#readme" target="_blank" rel="noopener" data-en="technical documentation">documentación técnica</a>.
+          </p>
+        </details>
+
         <div class="about__footer">
-          <nav class="about__links" aria-label="Enlaces del proyecto" data-en-label="Project links">
-            <a href="https://github.com/RaulEstevezA/spain_rail_live" data-en="Source code">Código fuente</a>
-            <a href="https://github.com/RaulEstevezA/spain_rail_live#readme" data-en="Technical documentation">Documentación técnica</a>
-          </nav>
+          <a class="about__github" href="https://github.com/RaulEstevezA/spain_rail_live" target="_blank" rel="noopener" data-en="Source code on GitHub">Código fuente en GitHub</a>
           <form method="dialog">
-            <button type="submit" class="about__start" data-en="Go to the app">Ir a la aplicación</button>
+            <button type="submit" class="about__start" data-en="Try the app">Probar la aplicación</button>
           </form>
         </div>
       </div>
