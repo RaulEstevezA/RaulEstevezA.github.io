@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Demo de integración y tratamiento de datos geográficos sobre las Zonas de Bajas Emisiones de España."
+      content="Mapa de las Zonas de Bajas Emisiones de España: qué zonas puede cruzar tu etiqueta ambiental y hasta dónde llega tu ruta en coche."
     />
     <title>ZBE Spain</title>
     <script>
@@ -24,18 +24,36 @@
         // Storage is blocked: the page is shown without hiding, which is always safe.
       }
     </script>
-    <script type="module" crossorigin src="./assets/menu-B7XRxXhW.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/label-picker-9OuH1KMz.js">
+    <script type="module" crossorigin src="./assets/menu-_Pgsq21U.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/label-picker-v5ssHZ5O.js">
     <link rel="stylesheet" crossorigin href="./assets/label-picker-DuiCe2Ig.css">
-    <link rel="stylesheet" crossorigin href="./assets/menu-BiDUKDkG.css">
+    <link rel="stylesheet" crossorigin href="./assets/menu-BUryBCgC.css">
   </head>
   <body class="menu">
     <!-- Start menu. It makes no external requests: the map loads the data when it opens. -->
     <header class="site-header">
       <a class="site-header__name" href="https://raulesteveza.github.io/">Raúl Estévez</a>
-      <div class="language-switch" role="group" aria-label="Idioma">
-        <button type="button" lang="en" aria-pressed="false">EN</button>
-        <button type="button" lang="es" aria-pressed="true">ES</button>
+      <div class="site-header__actions">
+        <a class="header-button" href="https://raulesteveza.github.io/demos">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="5" height="5" rx="1" />
+            <rect x="9" y="2" width="5" height="5" rx="1" />
+            <rect x="2" y="9" width="5" height="5" rx="1" />
+            <rect x="9" y="9" width="5" height="5" rx="1" />
+          </svg>
+          <span data-en="All demos">Todas las demos</span>
+        </a>
+        <button type="button" class="header-button" id="about-open" aria-haspopup="dialog" aria-controls="about">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <circle cx="8" cy="8" r="6.5" />
+            <path d="M8 7.25v4M8 4.75v.01" />
+          </svg>
+          <span data-en="About the project">Sobre el proyecto</span>
+        </button>
+        <div class="language-switch" role="group" aria-label="Idioma">
+          <button type="button" lang="en" aria-pressed="false">EN</button>
+          <button type="button" lang="es" aria-pressed="true">ES</button>
+        </div>
       </div>
     </header>
 
@@ -43,7 +61,7 @@
       <!-- Presentation on the left and an illustration of what a route check shows on the right. -->
       <section class="menu__hero" aria-labelledby="menu-title">
         <div class="menu__hero-text">
-          <p class="menu__eyebrow" data-en="Interactive web demo">Demo web interactiva</p>
+          <p class="menu__eyebrow" data-en="Low Emission Zones map">Mapa de Zonas de Bajas Emisiones</p>
           <h1 id="menu-title" class="menu__title">
             <svg
               class="menu__icon"
@@ -60,20 +78,21 @@
             </svg>
             <span>ZBE Spain</span>
           </h1>
-          <p class="menu__tagline" data-en="Geographic data, public APIs and route analysis">
-            Datos geográficos, APIs públicas y análisis de rutas
+          <p class="menu__tagline" data-en="Find out where your car can go before you set off">
+            Descubre por dónde puede circular tu coche antes de salir
           </p>
           <p
             class="menu__lead"
-            data-en="This demo explores how data from several public services can be combined, interpreted and presented on an interactive map. It uses Spain's Low Emission Zones as a practical case study to assess a route according to the selected DGT environmental label."
+            data-en="See the rules each Low Emission Zone in Spain applies right now to your DGT environmental label, and check a car route: if it enters a zone you cannot enter, the map shows how far you can get before the boundary and where to leave the car."
           >
-            Esta demo explora cómo combinar, interpretar y presentar en un mapa interactivo los datos de varios servicios públicos. Utiliza
-            las Zonas de Bajas Emisiones de España como caso práctico para evaluar una ruta según la etiqueta ambiental de la DGT elegida.
+            Consulta las reglas que aplica ahora mismo cada Zona de Bajas Emisiones de España a tu etiqueta ambiental de la DGT y comprueba
+            una ruta en coche: si entra en una zona prohibida, el mapa te indica hasta dónde puedes llegar antes del límite y dónde dejar el
+            coche.
           </p>
           <div class="menu__cta">
             <!-- Disabled until a label is chosen; the script adds the href with the label. -->
             <a class="button button--primary menu__open" id="open-map" aria-disabled="true" aria-describedby="label-status">
-              <span data-en="Try the demo">Probar la demo</span>
+              <span data-en="Open the map">Abrir el mapa</span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
                 <path d="M3 8h10M9 4l4 4-4 4" />
               </svg>
@@ -114,58 +133,13 @@
         </figure>
       </section>
 
-      <section class="menu__section menu__demo" aria-labelledby="demo-title">
-        <div class="menu__section-heading">
-          <p class="menu__eyebrow" data-en="What the project explores">Qué explora el proyecto</p>
-          <h2 id="demo-title" data-en="From public data to a useful visual result">De datos públicos a un resultado visual útil</h2>
-          <p
-            class="menu__intro"
-            data-en="The project focuses on the technical process behind the experience: obtaining information from different sources, turning it into a common model and communicating the result clearly."
-          >
-            El proyecto se centra en el proceso técnico que hay detrás de la experiencia: obtener información de distintas fuentes,
-            convertirla en un modelo común y comunicar el resultado de forma clara.
-          </p>
-        </div>
-        <ol class="demo-flow">
-          <li>
-            <span class="demo-flow__number" aria-hidden="true">01</span>
-            <h3 data-en="Connect public services">Conectar servicios públicos</h3>
-            <p
-              data-en="Atlas ZBE provides zones and rules, OSRM calculates the road route, and Nominatim searches for addresses and nearby car parks."
-            >
-              Atlas ZBE aporta zonas y reglas, OSRM calcula la ruta por carretera y Nominatim busca direcciones y aparcamientos cercanos.
-            </p>
-          </li>
-          <li>
-            <span class="demo-flow__number" aria-hidden="true">02</span>
-            <h3 data-en="Interpret geographic data">Interpretar datos geográficos</h3>
-            <p
-              data-en="The demo normalises the rules, assesses them for a label and time, and uses Turf to find where a route crosses each perimeter."
-            >
-              La demo normaliza las reglas, las evalúa para una etiqueta y un momento concretos, y usa Turf para detectar dónde cruza la
-              ruta cada perímetro.
-            </p>
-          </li>
-          <li>
-            <span class="demo-flow__number" aria-hidden="true">03</span>
-            <h3 data-en="Present the result">Presentar el resultado</h3>
-            <p
-              data-en="Leaflet turns the processed information into an interactive map, with route sections, zone verdicts and contextual explanations."
-            >
-              Leaflet convierte la información procesada en un mapa interactivo, con tramos de ruta, veredictos de las zonas y explicaciones
-              contextuales.
-            </p>
-          </li>
-        </ol>
-      </section>
-
       <section class="menu__section" aria-labelledby="label-title">
-        <h2 id="label-title" data-en="Try it with an environmental label">Pruébala con una etiqueta ambiental</h2>
+        <h2 id="label-title" data-en="Choose your environmental label">Elige tu etiqueta ambiental</h2>
         <p
           class="menu__intro"
-          data-en="Choose a DGT label to use as input for the demo. The map will apply the interpreted rules to that case; you can change it later."
+          data-en="The map shows every zone according to the label of your vehicle. You can change it later from the map."
         >
-          Elige una etiqueta de la DGT como dato de entrada. El mapa aplicará las reglas interpretadas a ese caso; después podrás cambiarla.
+          El mapa muestra cada zona según la etiqueta de tu vehículo. Después podrás cambiarla desde el propio mapa.
         </p>
         <fieldset class="label-picker">
           <legend class="visually-hidden" data-en="DGT environmental label">Etiqueta ambiental de la DGT</legend>
@@ -175,16 +149,14 @@
 
       <div class="menu__bottom">
         <aside class="menu__note" aria-labelledby="note-title">
-          <h2 id="note-title" data-en="About this demo">Sobre esta demo</h2>
+          <h2 id="note-title" data-en="Before you use it">Antes de usarlo</h2>
           <ul>
-            <li data-en="Independent demo, unaffiliated with the DGT or any city council.">
-              Demo independiente, sin relación con la DGT ni con los ayuntamientos.
+            <li data-en="Independent project, unaffiliated with the DGT or any city council.">
+              Proyecto independiente, sin relación con la DGT ni con los ayuntamientos.
             </li>
-            <li
-              data-en="Zones are read from Atlas ZBE every time the map opens, so new zones and boundary changes appear without updating the demo."
-            >
-              Las zonas se leen de Atlas ZBE cada vez que se abre el mapa, así que las nuevas zonas y los cambios de perímetro aparecen sin
-              actualizar la demo.
+            <li data-en="Zones are read from Atlas ZBE every time the map opens, so new zones and boundary changes appear straight away.">
+              Las zonas se leen de Atlas ZBE cada vez que se abre el mapa, así que las nuevas zonas y los cambios de perímetro aparecen al
+              momento.
             </li>
             <li
               data-en="The data is for guidance only. Atlas ZBE reviews it every day, but a bylaw, a boundary or a date may have changed and not be reflected yet."
@@ -208,12 +180,6 @@
         </aside>
 
         <div class="menu__project">
-          <nav class="actions menu__links" aria-label="Enlaces del proyecto" data-en-label="Project links">
-            <a class="button" href="https://github.com/RaulEstevezA/zbe-spain" target="_blank" rel="noopener" data-en="Source code"
-              >Código fuente</a
-            >
-            <a class="button" href="https://raulesteveza.github.io/demos" data-en="All demos">Todas las demos</a>
-          </nav>
           <p class="menu__sources">
             <span data-en="Zones from">Zonas de</span> <a href="https://atlaszbe.es" target="_blank" rel="noopener">Atlas ZBE</a> (<a
               href="https://opendatacommons.org/licenses/odbl/1-0/"
@@ -233,6 +199,285 @@
         </div>
       </div>
     </main>
+
+    <!-- Technical write-up for recruiters and developers; opened on arrival and from the header button. -->
+    <dialog class="dialog about" id="about" aria-labelledby="about-title">
+      <div class="about__header">
+        <div>
+          <p class="menu__eyebrow" data-en="Portfolio · Technical demo">Portfolio · Demo técnica</p>
+          <h2 id="about-title">ZBE Spain</h2>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="about__close" aria-label="Cerrar" data-en-label="Close">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 4l8 8M12 4l-8 8" />
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <div class="about__body">
+        <p
+          class="about__lead"
+          data-en="Check whether you can drive to your destination with your environmental label, see where the restrictions begin and find a car park nearby."
+        >
+          Comprueba si puedes llegar en coche a tu destino según tu etiqueta ambiental, descubre dónde empiezan las restricciones y
+          encuentra aparcamiento cerca.
+        </p>
+
+        <h3 data-en="What is behind it">Qué hay detrás</h3>
+        <ul class="about__list">
+          <li data-en="Combines three public APIs and validates their data before using it.">
+            Combina tres APIs públicas y valida sus datos antes de usarlos.
+          </li>
+          <li data-en="Evaluates each city&#x27;s rules for your label and Spanish time.">
+            Evalúa la normativa de cada ciudad según tu etiqueta y la hora española.
+          </li>
+          <li data-en="Analyses the route geometry in the browser, including motorways that cross a zone without being part of it.">
+            Analiza la geometría de la ruta en el navegador, incluidas las autovías que atraviesan una zona sin formar parte de ella.
+          </li>
+          <li data-en="Strict TypeScript, automated tests and continuous integration.">
+            TypeScript estricto, tests automatizados e integración continua.
+          </li>
+        </ul>
+        <ul class="about__stack">
+          <li>TypeScript</li>
+          <li>Leaflet</li>
+          <li>Turf</li>
+          <li>Vitest</li>
+          <li>GitHub Actions</li>
+        </ul>
+
+        <!-- Second layer: the full technical write-up, folded so the first view reads in seconds. -->
+        <details class="about__details">
+          <summary>
+            <span class="about__summary-more" data-en="See technical details">Ver detalles técnicos</span>
+            <span class="about__summary-less" data-en="Hide technical details">Ocultar detalles técnicos</span>
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 6l4 4 4-4" />
+            </svg>
+          </summary>
+          <div class="about__details-content">
+            <h3 data-en="How the data flows">Cómo fluyen los datos</h3>
+            <ol class="about__steps">
+              <li class="about__step">
+                <span class="about__step-number" aria-hidden="true">1</span>
+                <div>
+                  <h4 data-en="Reading the zones">Lectura de las zonas</h4>
+                  <p class="about__tool">Atlas ZBE</p>
+                  <p
+                    data-en="When the map opens, more than a hundred zones are downloaded live with their boundaries and rules, so changes appear without republishing the application."
+                  >
+                    Al abrir el mapa se descargan en directo más de un centenar de zonas con sus perímetros y sus reglas, así que los
+                    cambios aparecen sin volver a publicar la aplicación.
+                  </p>
+                </div>
+              </li>
+              <li class="about__step">
+                <span class="about__step-number" aria-hidden="true">2</span>
+                <div>
+                  <h4 data-en="Validation">Validación</h4>
+                  <p class="about__tool" data-en="Runtime checks · no libraries">Comprobaciones en tiempo de ejecución · sin librerías</p>
+                  <p
+                    data-en="External data is treated as untrusted: anything without a known format is discarded instead of guessed, and the map reports how many zones were left out."
+                  >
+                    Los datos externos se tratan como no fiables: lo que no tiene un formato conocido se descarta en lugar de suponerlo, y
+                    se avisa de cuántas zonas se han omitido.
+                  </p>
+                </div>
+              </li>
+              <li class="about__step">
+                <span class="about__step-number" aria-hidden="true">3</span>
+                <div>
+                  <h4 data-en="Verdict for each zone">Veredicto de cada zona</h4>
+                  <p class="about__tool">Intl · Europe/Madrid</p>
+                  <p
+                    data-en="The rules are filtered for the chosen label and evaluated with Spanish time, not the browser&#x27;s. Only forbidden zones go on to the route analysis; uncertain ones are set aside for review."
+                  >
+                    Las reglas se filtran para la etiqueta elegida y se evalúan con la hora española, no con la del navegador. Solo las
+                    zonas prohibidas pasan al análisis de la ruta; las dudosas se apartan para revisarlas.
+                  </p>
+                </div>
+              </li>
+              <li class="about__step">
+                <span class="about__step-number" aria-hidden="true">4</span>
+                <div>
+                  <h4 data-en="Route">Ruta</h4>
+                  <p class="about__tool">Nominatim · OSRM</p>
+                  <p
+                    data-en="The addresses are turned into coordinates and the driving route is requested, respecting Nominatim&#x27;s limit of one request per second."
+                  >
+                    Las direcciones se convierten en coordenadas y se pide la ruta en coche, respetando el límite de una petición por
+                    segundo de Nominatim.
+                  </p>
+                </div>
+              </li>
+              <li class="about__step">
+                <span class="about__step-number" aria-hidden="true">5</span>
+                <div>
+                  <h4 data-en="Crossing the route with the zones">Cruce de la ruta con las zonas</h4>
+                  <p class="about__tool">Turf</p>
+                  <p
+                    data-en="The route is cut at every zone boundary and each stretch is classified as allowed or restricted. This gives the last point before entering, the excluded roads and, on request, nearby car parks."
+                  >
+                    La ruta se corta en cada límite de zona y cada tramo se clasifica como permitido o restringido. De ahí salen el último
+                    punto antes de entrar, las vías excluidas y, si se piden, los aparcamientos cercanos.
+                  </p>
+                </div>
+              </li>
+              <li class="about__step">
+                <span class="about__step-number" aria-hidden="true">6</span>
+                <div>
+                  <h4 data-en="Result">Resultado</h4>
+                  <p class="about__tool">Leaflet</p>
+                  <p
+                    data-en="The map colours the zones by verdict and draws the route stretches, and the summary gives distances and times. Text from outside is always inserted as text, never as HTML."
+                  >
+                    El mapa colorea las zonas según su veredicto y dibuja los tramos de la ruta, y el resumen da distancias y tiempos. El
+                    texto que llega de fuera se inserta siempre como texto, nunca como HTML.
+                  </p>
+                </div>
+              </li>
+            </ol>
+
+            <h3 data-en="Architecture">Arquitectura</h3>
+            <ul class="about__list">
+              <li data-en="The core (zones, rules and routes) is plain TypeScript, separate from the interface: it never touches the DOM.">
+                El núcleo (zonas, reglas y rutas) es TypeScript puro, separado de la interfaz: no toca el DOM.
+              </li>
+              <li
+                data-en="External services, the clock and waits are passed in as parameters, so the core is tested without network and without waiting."
+              >
+                Los servicios externos, el reloj y las esperas se pasan como parámetros, así que el núcleo se prueba sin red y sin esperar.
+              </li>
+              <li
+                data-en="No framework: two static pages built with Vite, and Turf imported function by function instead of the whole library."
+              >
+                Sin framework: dos páginas estáticas compiladas con Vite, y Turf importado función a función en lugar de la librería
+                completa.
+              </li>
+            </ul>
+
+            <h3 data-en="Challenges solved">Retos resueltos</h3>
+            <ul class="about__challenges">
+              <li>
+                <strong data-en="Routes that start inside a zone or only touch a boundary"
+                  >Rutas que empiezan dentro de una zona o que solo rozan un límite</strong
+                >
+                <p
+                  data-en="Counting crossings fails in those cases. So the route is cut at every crossing and the midpoint of each piece is tested, which tells unambiguously whether it is inside or outside."
+                >
+                  Contar cruces falla en esos casos. Por eso la ruta se corta en cada cruce y se comprueba el punto medio de cada trozo, que
+                  indica sin ambigüedad si está dentro o fuera.
+                </p>
+                <p class="about__code">
+                  <span data-en="Code:">Código:</span>
+                  <a href="https://github.com/RaulEstevezA/zbe-spain/blob/main/src/routing/route-check.ts" target="_blank" rel="noopener"
+                    >route-check.ts</a
+                  >
+                </p>
+              </li>
+              <li>
+                <strong data-en="Motorways that cross a zone without being part of it"
+                  >Autovías que atraviesan una zona sin formar parte de ella</strong
+                >
+                <p
+                  data-en="The boundary leaves a gap for the road, such as the A-3 in Madrid, and the route comes out as allowed without showing why. It is detected by geometry, with a forbidden zone on both sides of the route, and marked on the map."
+                >
+                  El perímetro deja un hueco para la vía, como la A-3 en Madrid, y la ruta sale permitida sin que se vea por qué. Se detecta
+                  por geometría, con zona prohibida a ambos lados de la ruta, y se marca en el mapa.
+                </p>
+                <p class="about__code">
+                  <span data-en="Code:">Código:</span>
+                  <a href="https://github.com/RaulEstevezA/zbe-spain/blob/main/src/routing/corridors.ts" target="_blank" rel="noopener"
+                    >corridors.ts</a
+                  >
+                </p>
+              </li>
+              <li>
+                <strong data-en="Where to leave the car when everything around is zone"
+                  >Dónde dejar el coche cuando alrededor todo es zona</strong
+                >
+                <p
+                  data-en="At the end of an excluded road there are no valid car parks nearby. The search then moves back along the route until it finds some outside the zones, without exceeding the service&#x27;s usage limit."
+                >
+                  Al final de una vía excluida no hay aparcamientos válidos cerca. La búsqueda retrocede entonces por la ruta hasta
+                  encontrar alguno fuera de las zonas, sin superar el límite de uso del servicio.
+                </p>
+                <p class="about__code">
+                  <span data-en="Code:">Código:</span>
+                  <a href="https://github.com/RaulEstevezA/zbe-spain/blob/main/src/routing/parking.ts" target="_blank" rel="noopener"
+                    >parking.ts</a
+                  >
+                </p>
+              </li>
+            </ul>
+
+            <h3 data-en="Known limitations">Limitaciones conocidas</h3>
+            <ul class="about__list">
+              <li
+                data-en="It does not handle personal exemptions, such as residents or historic vehicles, and treats public holidays as working days."
+              >
+                No contempla excepciones personales, como residentes o vehículos históricos, y trata los festivos como laborables.
+              </li>
+              <li
+                data-en="Excluded roads are inferred from geometry: a street through a narrow gap between two zones may be marked as excluded when it is not."
+              >
+                Las vías excluidas se deducen de la geometría: una calle que pase por un hueco estrecho entre dos zonas puede marcarse como
+                excluida sin serlo.
+              </li>
+              <li data-en="Car parks come from OpenStreetMap unverified, and their distance is measured in a straight line.">
+                Los aparcamientos vienen de OpenStreetMap sin verificar, y su distancia se mide en línea recta.
+              </li>
+            </ul>
+
+            <h3 data-en="Tests and continuous integration">Tests e integración continua</h3>
+            <p
+              class="about__note"
+              data-en="The Vitest tests cover reading Atlas ZBE, the verdicts by label and time, the route check and the excluded roads, with test zones that reproduce the edge cases, and the service calls with a fake fetch and clock. GitHub Actions checks types, lint, format and tests before publishing, and does not publish if anything fails."
+            >
+              Los tests, con Vitest, cubren la lectura de Atlas ZBE, los veredictos por etiqueta y hora, el cruce de rutas y las vías
+              excluidas, con zonas de prueba que reproducen los casos límite, y las llamadas a los servicios con fetch y reloj simulados.
+              GitHub Actions comprueba tipos, lint, formato y tests antes de publicar, y no publica si algo falla.
+            </p>
+
+            <h3 data-en="Data sources">Fuentes de datos</h3>
+            <ul class="about__stack">
+              <li>Atlas ZBE</li>
+              <li>OSRM</li>
+              <li>Nominatim</li>
+              <li>OpenStreetMap</li>
+            </ul>
+
+            <p class="about__more">
+              <span data-en="Every detail, with figures and decisions, is in the"
+                >Todos los detalles, con cifras y decisiones, están en la</span
+              >
+              <a href="https://github.com/RaulEstevezA/zbe-spain#readme" target="_blank" rel="noopener" data-en="technical documentation"
+                >documentación técnica</a
+              >.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="about__footer">
+        <a class="about__github" href="https://github.com/RaulEstevezA/zbe-spain" target="_blank" rel="noopener">
+          <span data-en="Source code on GitHub">Código fuente en GitHub</span>
+        </a>
+        <form method="dialog">
+          <button type="submit" class="button button--primary" data-en="Try the app">Probar la aplicación</button>
+        </form>
+      </div>
+    </dialog>
 
     <!-- Cloudflare Web Analytics -->
     <script
