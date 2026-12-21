@@ -1,4 +1,7 @@
-/** Menu page: lets the visitor choose which operators the map shows and requests. */
+/**
+ * Menu page: lets the visitor choose which operators the map shows and requests,
+ * and presents the technical write-up of the project in a dialog.
+ */
 import { SOURCES } from './config.js';
 import { loadEnabledSources, renderSourceOptions } from './sources.js';
 
@@ -8,6 +11,8 @@ const languageGroup = document.querySelector('.home-language');
 const languageButtons = [...languageGroup.querySelectorAll('button')];
 const translations = [...document.querySelectorAll('[data-en]')].map((element) =>
   ({ element, es: element.textContent, en: element.dataset.en }));
+const labelTranslations = [...document.querySelectorAll('[data-en-label]')].map((element) =>
+  ({ element, es: element.getAttribute('aria-label'), en: element.dataset.enLabel }));
 const englishSources = {
   renfe: 'Renfe · High-speed, long- and medium-distance',
   cercanias: 'Renfe · Cercanías and Rodalies',
@@ -36,13 +41,14 @@ function applyLanguage(next) {
   language = next;
   document.documentElement.lang = next;
   document.querySelector('meta[name="description"]').content = next === 'en'
-    ? 'Technical demo that integrates and visualises live railway data from Renfe and FGC.'
-    : 'Demo técnica que integra y visualiza datos ferroviarios en vivo de Renfe y FGC.';
+    ? 'Live map of Renfe and FGC trains, with delays, routes and next stops.'
+    : 'Mapa en vivo de los trenes de Renfe y FGC, con retrasos, recorridos y próximas paradas.';
   languageGroup.setAttribute('aria-label', next === 'en' ? 'Language' : 'Idioma');
   for (const button of languageButtons) {
     button.setAttribute('aria-pressed', String(button.lang === next));
   }
   for (const translation of translations) translation.element.textContent = translation[next];
+  for (const translation of labelTranslations) translation.element.setAttribute('aria-label', translation[next]);
   for (const card of document.querySelectorAll('#source-options .source-card')) {
     const id = card.querySelector('input').value;
     card.querySelector('strong').textContent = next === 'en'
@@ -76,3 +82,20 @@ for (const button of languageButtons) {
     }
   });
 }
+
+// The project write-up opens on every arrival, but not when the visitor comes back from the map.
+const about = document.getElementById('about');
+document.getElementById('about-open').addEventListener('click', () => about.showModal());
+// A click on the backdrop lands on the dialog itself, since its content fills an inner wrapper.
+about.addEventListener('click', (event) => {
+  if (event.target === about) about.close();
+});
+
+let fromMap = false;
+try {
+  const referrer = new URL(document.referrer);
+  fromMap = referrer.origin === location.origin && referrer.pathname.endsWith('/map.html');
+} catch {
+  // No referrer: the visitor arrived directly.
+}
+if (!fromMap) about.showModal();

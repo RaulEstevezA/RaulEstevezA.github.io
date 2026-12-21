@@ -11,15 +11,27 @@
     <!-- The menu makes no API requests: the map loads data only when it is opened. -->
     <header class="home-bar">
       <a class="home-bar__brand" href="https://raulesteveza.github.io/">Raúl Estévez</a>
-      <div class="home-language" role="group" aria-label="Idioma">
-        <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
-        <button type="button" lang="es" aria-label="Español" aria-pressed="true">ES</button>
+      <div class="home-bar__actions">
+        <a class="home-bar__link" href="https://raulesteveza.github.io/demos">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"
+            stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>
+          <span data-en="All demos">Todas las demos</span>
+        </a>
+        <button type="button" class="about-trigger" id="about-open" aria-haspopup="dialog" aria-controls="about">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.25v4M8 4.75v.01"/></svg>
+          <span data-en="About the project">Sobre el proyecto</span>
+        </button>
+        <div class="home-language" role="group" aria-label="Idioma">
+          <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
+          <button type="button" lang="es" aria-label="Español" aria-pressed="true">ES</button>
+        </div>
       </div>
     </header>
 
     <main class="home-main">
       <section class="home-hero" aria-labelledby="home-title">
-        <p class="home-eyebrow" data-en="Open-data demo">Demo de datos abiertos</p>
+        <p class="home-eyebrow" data-en="Live railway map">Mapa ferroviario en vivo</p>
         <h1 id="home-title" class="home-brand">
           <svg class="home-brand__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor"
             stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -29,14 +41,14 @@
           </svg>
           <span>Spain Rail <span class="home-brand__live">Live</span></span>
         </h1>
-        <p class="home-tagline" data-en="A technical demo built from live railway data">Una demo técnica construida con datos ferroviarios en vivo</p>
-        <p class="home-lead" data-en="This project explores how data from several public APIs can be collected, validated and brought into a single interactive map as a demonstration of data integration and visualisation.">
-          Este proyecto explora cómo obtener, validar y combinar información de varias APIs públicas en un único
-          mapa interactivo como demostración de integración y visualización de datos.
+        <p class="home-tagline" data-en="Follow Renfe and FGC trains in real time">Sigue los trenes de Renfe y FGC en tiempo real</p>
+        <p class="home-lead" data-en="See where high-speed, long- and medium-distance, Cercanías, Rodalies and FGC trains are on a map, with their delays, routes and next stops.">
+          Consulta en un mapa dónde están los trenes de alta velocidad, larga y media distancia, Cercanías, Rodalies
+          y FGC, con sus retrasos, recorridos y próximas paradas.
         </p>
         <div class="home-cta">
           <a class="home-cta__button" id="open-map" href="./map.html" aria-describedby="source-hint">
-            <span data-en="Explore the demo">Explorar la demo</span>
+            <span data-en="Open the map">Abrir el mapa</span>
             <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
           </a>
@@ -44,51 +56,93 @@
         </div>
       </section>
 
-      <section class="home-section" aria-labelledby="process-title">
-        <h2 id="process-title" data-en="What the demo does">Qué hace la demo</h2>
-        <p class="home-section__intro" data-en="The map turns heterogeneous data from different providers into one consistent experience.">
-          El mapa convierte datos heterogéneos de distintos proveedores en una experiencia común.
-        </p>
-        <ol class="demo-process">
-          <li>
-            <span class="demo-process__number" aria-hidden="true">01</span>
-            <strong data-en="Collects">Obtiene</strong>
-            <p data-en="It queries live positions and service updates published by Renfe and FGC, each with its own format and refresh rate.">
-              Consulta posiciones y novedades del servicio publicadas por Renfe y FGC, cada una con su propio formato y ritmo de actualización.
-            </p>
-          </li>
-          <li>
-            <span class="demo-process__number" aria-hidden="true">02</span>
-            <strong data-en="Processes">Procesa</strong>
-            <p data-en="It validates and normalises the responses, merges duplicate trains and enriches them with delays and scheduled timetables.">
-              Valida y normaliza las respuestas, fusiona trenes duplicados y los enriquece con retrasos y horarios programados.
-            </p>
-          </li>
-          <li>
-            <span class="demo-process__number" aria-hidden="true">03</span>
-            <strong data-en="Visualises">Visualiza</strong>
-            <p data-en="It presents the resulting data on an interactive map with search, filters, source status and train details.">
-              Presenta el resultado en un mapa interactivo con búsqueda, filtros, estado de las fuentes y detalle de cada tren.
-            </p>
-          </li>
-        </ol>
-      </section>
-
       <section class="home-section" aria-labelledby="operators-title">
-        <h2 id="operators-title" data-en="Choose the data sources">Elige las fuentes de datos</h2>
-        <p class="home-section__intro" data-en="Select which integrations you want to test. The demo only queries the enabled sources, and you can change them later from the map.">Selecciona las integraciones que quieres probar. La demo solo consulta las fuentes activadas y puedes cambiarlas después desde el mapa.</p>
+        <h2 id="operators-title" data-en="Choose operators">Elige los operadores</h2>
+        <p class="home-section__intro" data-en="Select the trains you want to see. Only the enabled operators are queried, and you can change them later from the map.">Selecciona qué trenes quieres ver. Solo se consultan los operadores activados y puedes cambiarlos después desde el mapa.</p>
         <div class="source-cards" id="source-options"></div>
       </section>
-
-      <nav class="home-project-links" aria-labelledby="project-links-label">
-        <a id="project-links-label" href="https://github.com/RaulEstevezA/spain_rail_live" data-en="Source code">Código fuente</a>
-        <a href="https://raulesteveza.github.io/demos" data-en="All demos">Todas las demos</a>
-      </nav>
     </main>
 
+    <!-- Technical write-up for recruiters and developers; opened on arrival and from the header button. -->
+    <dialog class="about" id="about" aria-labelledby="about-title">
+      <div class="about__inner">
+        <div class="about__header">
+          <div>
+            <p class="home-eyebrow" data-en="Portfolio · Technical demo">Portfolio · Demo técnica</p>
+            <h2 id="about-title" data-en="About this project">Sobre este proyecto</h2>
+          </div>
+          <form method="dialog">
+            <button type="submit" class="about__close">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"
+                stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+              <span class="visually-hidden" data-en="Close">Cerrar</span>
+            </button>
+          </form>
+        </div>
+
+        <p class="about__lead" data-en="Spain Rail Live is a technical demo from my portfolio: a static web application that combines four public railway feeds with different formats, refresh rates and quirks, and shows them as one live map. Everything below runs without a framework, a build step or a dedicated server.">
+          Spain Rail Live es una demo técnica de mi portfolio: una aplicación web estática que combina cuatro fuentes
+          ferroviarias públicas, con formatos, ritmos de actualización y peculiaridades distintas, y las muestra como un
+          único mapa en vivo. Todo lo que se describe aquí funciona sin frameworks, sin compilación y sin servidor propio.
+        </p>
+
+        <h3 data-en="What it demonstrates">Qué demuestra</h3>
+        <ul class="about__grid">
+          <li>
+            <strong data-en="Heterogeneous API integration">Integración de APIs heterogéneas</strong>
+            <p data-en="Renfe GTFS-Realtime feeds (positions and trip updates for long distance and Cercanías) and the FGC REST API are validated and normalised into one common train model, then cross-referenced by trip ID to add delays.">Las fuentes GTFS-Realtime de Renfe (posiciones y retrasos de larga distancia y Cercanías) y la API REST de FGC se validan y normalizan a un modelo común de tren, y se cruzan por identificador de viaje para añadir los retrasos.</p>
+          </li>
+          <li>
+            <strong data-en="Data quality">Calidad del dato</strong>
+            <p data-en="Discards invalid coordinates, merges the same train published by two feeds less than 1 km apart, flags positions frozen for 5 minutes and corrects a one-hour timestamp offset found in Renfe's long-distance feed.">Descarta coordenadas inválidas, fusiona el mismo tren publicado por dos fuentes a menos de 1 km, marca posiciones congeladas durante 5 minutos y corrige un desfase horario de una hora detectado en la fuente de larga distancia de Renfe.</p>
+          </li>
+          <li>
+            <strong data-en="Serverless proxy">Proxy serverless</strong>
+            <p data-en="A Cloudflare Worker solves Renfe's CORS restriction: it checks the origin, applies timeouts, validates the GTFS structure and keeps a shared 15–20 s cache so visitors do not multiply requests to the provider.">Un Cloudflare Worker resuelve la restricción CORS de Renfe: comprueba el origen, aplica tiempos límite, valida la estructura GTFS y mantiene una caché compartida de 15–20 s para que los visitantes no multipliquen las peticiones al proveedor.</p>
+          </li>
+          <li>
+            <strong data-en="Resilient real-time polling">Consultas en tiempo real resilientes</strong>
+            <p data-en="Each source has its own interval, progressive retries, Retry-After support and cancellation. Polling pauses in the background or offline, and the map shows the freshness and lag of every feed.">Cada fuente tiene su propio intervalo, reintentos progresivos, soporte de Retry-After y cancelación. Las consultas se pausan en segundo plano o sin conexión, y el mapa muestra la frescura y el desfase de cada fuente.</p>
+          </li>
+          <li>
+            <strong data-en="Automated data pipeline">Pipeline de datos automatizado</strong>
+            <p data-en="A Python script turns Renfe's static GTFS timetables into compact JSON files loaded on demand. GitHub Actions regenerates them every week, commits only real changes and refuses suspiciously small outputs.">Un script en Python convierte los horarios GTFS estáticos de Renfe en JSON compactos que se cargan bajo demanda. GitHub Actions los regenera cada semana, solo hace commit si hay cambios reales y rechaza salidas sospechosamente pequeñas.</p>
+          </li>
+          <li>
+            <strong data-en="Framework-free front end">Frontend sin frameworks</strong>
+            <p data-en="Native ES modules and Leaflet with integrity hashes. Markers are reused and animated between positions, remote text is inserted with textContent, and the interface is accessible, bilingual, themeable and respects reduced motion.">Módulos ES nativos y Leaflet con hashes de integridad. Los marcadores se reutilizan y se animan entre posiciones, el texto remoto se inserta con textContent y la interfaz es accesible, bilingüe, con tema claro u oscuro y respeta la reducción de movimiento.</p>
+          </li>
+        </ul>
+
+        <h3 data-en="Stack">Tecnologías</h3>
+        <ul class="about__stack">
+          <li>JavaScript (ES modules)</li>
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>Leaflet</li>
+          <li>GTFS-Realtime</li>
+          <li>REST</li>
+          <li>Cloudflare Workers</li>
+          <li>Python</li>
+          <li>GitHub Actions</li>
+          <li>GitHub Pages</li>
+        </ul>
+
+        <div class="about__footer">
+          <nav class="about__links" aria-label="Enlaces del proyecto" data-en-label="Project links">
+            <a href="https://github.com/RaulEstevezA/spain_rail_live" data-en="Source code">Código fuente</a>
+            <a href="https://github.com/RaulEstevezA/spain_rail_live#readme" data-en="Technical documentation">Documentación técnica</a>
+          </nav>
+          <form method="dialog">
+            <button type="submit" class="about__start" data-en="Go to the app">Ir a la aplicación</button>
+          </form>
+        </div>
+      </div>
+    </dialog>
+
     <footer class="home-footer">
-      <p data-en="Spain Rail Live is an independent technical demo unaffiliated with Renfe, Adif or FGC. Its data may be incomplete or delayed and must not be used to plan journeys.">
-        Spain Rail Live es una demo técnica independiente sin afiliación con Renfe, Adif ni FGC. Sus datos pueden
+      <p data-en="Spain Rail Live is an independent project unaffiliated with Renfe, Adif or FGC. Its data may be incomplete or delayed and must not be used to plan journeys.">
+        Spain Rail Live es un proyecto independiente sin afiliación con Renfe, Adif ni FGC. Sus datos pueden
         ser incompletos o llegar con retraso y no deben usarse para planificar viajes.
       </p>
       <p>
