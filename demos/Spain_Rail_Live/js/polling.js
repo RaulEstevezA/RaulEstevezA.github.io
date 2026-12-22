@@ -5,8 +5,15 @@ import { SOURCES, UPDATE } from './config.js';
 /**
  * Starts polling one source. Returns { refresh, stop }; after stop() the poller makes no
  * further requests, reports nothing and leaves no listeners or timers behind.
+ * The last argument replaces the request and the page objects, so the poller can be
+ * tested without a browser or a network; the page itself never passes it.
  */
-export function startPolling(sourceId, { onData, onStatus, onSchedule }) {
+export function startPolling(sourceId, { onData, onStatus, onSchedule }, {
+  fetchSnapshot = fetchSource,
+  document = globalThis.document,
+  window = globalThis.window,
+  navigator = globalThis.navigator,
+} = {}) {
   const { interval } = SOURCES[sourceId];
   let timer;
   let request;
@@ -48,7 +55,7 @@ export function startPolling(sourceId, { onData, onStatus, onSchedule }) {
     if (!outcome || announced !== outcome[1]) report('loading', 'Consultando la API…');
     let next = Date.now() + interval;
     try {
-      const snapshot = await fetchSource(sourceId, active.signal);
+      const snapshot = await fetchSnapshot(sourceId, active.signal);
       if (active.signal.aborted) return;
       failures = 0;
       allowedAt = 0;

@@ -5,6 +5,7 @@ import { startPolling } from './polling.js';
 import { findPostalCode, isPostalCode } from './postal.js';
 import { loadEnabledSources, renderSourceOptions } from './sources.js';
 import { cercaniasArea, loadTimetableIndex, productOf, timetableDate } from './timetable.js';
+import { mergeCrossFeed, recordSightings, withStillness } from './trains.js';
 
 import { english, localizeMapPage, translate } from './map-language.js';
 
@@ -63,39 +64,8 @@ function startApplication() {
 
   let mergedCount = 0;
 
-  /*
-   * When each train's published position last changed, by train key. `moved` is false
-   * until a change has been seen, so the time is then only a lower bound.
-   */
+  // When each train's published position last changed, by train key (see trains.js).
   const sightings = new Map();
-
-  function recordSightings(source, trains, time) {
-    const current = new Set();
-    for (const train of trains) {
-      current.add(train.key);
-      const seen = sightings.get(train.key);
-      if (!seen || seen.latitude !== train.latitude || seen.longitude !== train.longitude) {
-        sightings.set(train.key, { latitude: train.latitude, longitude: train.longitude, since: time, moved: !!seen });
-      }
-    }
-    for (const key of sightings.keys()) {
-      if (key.startsWith(source.id + ':') && !current.has(key)) sightings.delete(key);
-    }
-  }
-
-  /*
-   * Adds `still` ({ for, exact, flagged }) to trains whose position has not changed for
-   * `stillAfter`. Nothing is claimed while the whole source looks stale: the source panel
-   * already warns about that, and every train would otherwise be flagged.
-   */
-  function withStillness(train, now) {
-    const seen = sightings.get(train.key);
-    const source = sources.get(train.source);
-    if (!seen || !source || now - source.changedAt > SOURCES[train.source].staleAfter) return train;
-    const elapsed = now - seen.since;
-    if (elapsed < UPDATE.stillAfter) return train;
-    return { ...train, still: { for: elapsed, exact: seen.moved, flagged: train.status !== 'STOPPED_AT' } };
-  }
 
   /*
    * Service keys used by the service filter: "ld:<product>" for long distance (from the
@@ -160,43 +130,16 @@ function startApplication() {
     still: (train) => !!train.still?.flagged,
   });
 
-  /*
-   * Combines every enabled source. A long-distance train with the same number as a
-   * Cercanías train less than `crossFeedMergeDistance` away is the same train published
-   * twice: the Cercanías entry (line and own timestamp) is kept and gains the long-distance
-   * trip. Copies are returned, so each source's snapshot stays untouched.
-   */
+  // Combines every enabled source, showing once the trains that two Renfe feeds publish twice.
   function allTrains() {
-    const commuter = sources.get('cercanias')?.snapshot.trains ?? [];
-    const longDistance = sources.get('renfe')?.snapshot.trains ?? [];
-    const merged = new Map();
-    const hidden = new Set();
-    if (commuter.length && longDistance.length) {
-      const byNumber = new Map(commuter.filter((train) => train.trainId).map((train) => [train.trainId, train]));
-      for (const train of longDistance) {
-        const twin = byNumber.get(train.trainId);
-        if (!twin || merged.has(twin.key)) continue;
-        const distance = L.latLng(twin.latitude, twin.longitude).distanceTo([train.latitude, train.longitude]);
-        if (distance > UPDATE.crossFeedMergeDistance) continue;
-        hidden.add(train.key);
-        merged.set(twin.key, {
-          ...twin,
-          // Both feeds publish delays for these trains; Cercanías is preferred, like its position.
-          delay: twin.delay ?? train.delay,
-          canceled: twin.canceled || train.canceled,
-          search: twin.search + ' ' + train.search,
-          listLabel: [twin.listLabel, ...train.tripIds].join(' · '),
-          details: [...twin.details,
-            ['Viaje en larga y media distancia', train.tripIds.join(', ') || null],
-            ['También publicado en', translate(SOURCES.renfe.label)]],
-        });
-      }
-    }
+    const { merged, hidden } = mergeCrossFeed(sources.get('cercanias')?.snapshot.trains ?? [],
+      sources.get('renfe')?.snapshot.trains ?? [], translate(SOURCES.renfe.label));
     mergedCount = merged.size;
     const now = Date.now();
     return [...sources.values()].flatMap((source) => source.snapshot.trains
       .filter((train) => !hidden.has(train.key))
-      .map((train) => withService(withStillness(merged.get(train.key) ?? train, now))));
+      .map((train) => merged.get(train.key) ?? train)
+      .map((train) => withService(withStillness(train, sightings.get(train.key), sources.get(train.source)?.changedAt, now))));
   }
 
   const anyReceived = () => [...sources.values()].some((source) => source.receivedAt);
@@ -303,7 +246,7 @@ function startApplication() {
     }
     source.snapshot = data;
     source.receivedAt = time;
-    recordSightings(source, data.trains, time);
+    recordSightings(sightings, source.id, data.trains, time);
     const { fields } = source;
     setText(fields.total, data.trains.length);
     fields['delay-row'].hidden = !SOURCES[source.id].delaysUrl;
